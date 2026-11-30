@@ -29,7 +29,7 @@ if (!basePath) {
 /**
  * Security headers for Replit production (`vite preview` / `pnpm run serve`)
  * and local Vite dev. Covers Library Shopify embeds, Live Spotify/YouTube
- * podcast iframes, Circle SimpleTexting, CoachAccountable, GA, fonts, and
+ * podcast iframes, CoachAccountable, GA, fonts, and
  * crisis PDFs. script-src keeps 'unsafe-inline' for the GA bootstrap in
  * index.html.
  */
@@ -48,7 +48,7 @@ const securityHeaders: Record<string, string> = {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "connect-src 'self' https://*.myshopify.com https://cdn.shopify.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://api.web3forms.com https://www.coachaccountable.com",
-    "frame-src 'self' https://*.myshopify.com https://sdks.shopifycdn.com https://shop.app https://*.shopify.com https://app2.simpletexting.com https://www.coachaccountable.com https://open.spotify.com https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com",
+    "frame-src 'self' https://*.myshopify.com https://sdks.shopifycdn.com https://shop.app https://*.shopify.com https://www.coachaccountable.com https://open.spotify.com https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com",
     "form-action 'self' https://*.myshopify.com https://*.kit.com https://api.web3forms.com https://www.coachaccountable.com",
     "upgrade-insecure-requests",
   ].join("; "),

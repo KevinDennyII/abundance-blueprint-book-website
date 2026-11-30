@@ -7,8 +7,14 @@ export const COMPANY_PHONE_TEL = "tel:+14439615664";
 export const LONG_MONEY_CIRCLE_FACEBOOK_URL =
   "https://www.facebook.com/share/g/1JMNzjXHi6/?mibextid=wwXIfr";
 
-export const SIMPLETEXTING_JOIN_FORM_URL =
-  "https://app2.simpletexting.com/join/joinWebForm?webFormId=6a66181d3d07f1b47d9053a3&c=USA";
+/** Display number for the weekly "Thoughts Beneath the Numbers" text. */
+export const THOUGHTS_SMS_DISPLAY = "(833) 511-0871";
+
+/**
+ * Opens the device texting app with the join keyword already filled in.
+ * `?&body=` is the cross-platform form that prefills on both iOS and Android.
+ */
+export const THOUGHTS_SMS_HREF = "sms:+18335110871?&body=THOUGHTS";
 
 function viteOptionalUrl(value: string | undefined): string | null {
   const trimmed = value?.trim();

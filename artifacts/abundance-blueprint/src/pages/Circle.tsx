@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { PageMeta } from "@/lib/seo";
 import {
   LONG_MONEY_CIRCLE_FACEBOOK_URL,
-  SIMPLETEXTING_JOIN_FORM_URL,
+  THOUGHTS_SMS_DISPLAY,
+  THOUGHTS_SMS_HREF,
 } from "@/lib/social";
 import { motion } from "framer-motion";
 
@@ -122,21 +123,26 @@ export default function Circle() {
                 <h2 className="font-serif text-3xl md:text-4xl text-primary mb-4">
                   Thoughts Beneath the Numbers
                 </h2>
-                <p className="text-muted text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-                  Receive one thoughtful text each week about money, mindset,
-                  and building Financial Harmony.
+                <p className="text-muted text-lg leading-relaxed mb-6 max-w-2xl mx-auto">
+                  One thoughtful text each week about money, mindset, and
+                  building Financial Harmony. No spam, no sales pitches, just
+                  something to sit with.
                 </p>
-                <div className="mx-auto w-full max-w-[470px] overflow-hidden rounded-xl border border-border bg-background shadow-sm">
-                  <iframe
-                    title="Join Thoughts Beneath the Numbers text list"
-                    src={SIMPLETEXTING_JOIN_FORM_URL}
-                    className="w-full border-0"
-                    width={470}
-                    height={520}
-                    scrolling="no"
-                    loading="lazy"
-                  />
-                </div>
+                <p className="text-lg leading-relaxed text-foreground">
+                  Text <span className="font-medium">THOUGHTS</span> to{" "}
+                  <a
+                    href={THOUGHTS_SMS_HREF}
+                    className="text-secondary underline decoration-secondary/40 underline-offset-4 hover:text-primary transition-colors max-md:inline-block max-md:py-2 max-md:-my-2"
+                    data-testid="link-thoughts-sms"
+                  >
+                    {THOUGHTS_SMS_DISPLAY}
+                  </a>{" "}
+                  to join.
+                </p>
+                <p className="mt-4 text-sm text-muted/80">
+                  One message a week. Msg & data rates may apply. Reply STOP
+                  anytime to opt out.
+                </p>
               </motion.div>
 
               <motion.div
