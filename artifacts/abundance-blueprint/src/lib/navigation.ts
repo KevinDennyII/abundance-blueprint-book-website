@@ -32,8 +32,16 @@ export const mainNavItems: readonly NavItem[] = [
     id: "community",
     label: "Community",
     children: [
-      { href: "/circle", label: "The Long Money Circle" },
-      { href: "/live", label: "Long Money Live" },
+      {
+        href: "/circle",
+        label: "The Long Money Circle",
+        description: "Free weekly support group.",
+      },
+      {
+        href: "/live",
+        label: "Long Money Live",
+        description: "Workshops & gatherings.",
+      },
     ],
   },
   {
