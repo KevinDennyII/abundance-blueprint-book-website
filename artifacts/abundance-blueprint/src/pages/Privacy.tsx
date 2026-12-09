@@ -94,20 +94,13 @@ export default function Privacy() {
                     Third-party services
                   </h2>
                   <p>
-                    We use trusted service providers to operate this site,
-                    including hosting, email delivery, form processing, and
-                    Google Analytics. Those providers may process information on
-                    our behalf under their own privacy practices. Google&apos;s
-                    privacy policy is at{" "}
-                    <a
-                      href="https://policies.google.com/privacy"
-                      className="text-secondary hover:text-primary transition-colors"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      policies.google.com/privacy
-                    </a>
-                    .
+                    We use trusted service providers to operate this site and
+                    deliver our resources, including Replit (website hosting),
+                    Kit (email delivery and forms), BookFunnel (book and
+                    reader-bonus delivery), Shopify (purchases), CoachAccountable
+                    (client services), and Google Analytics. These providers
+                    process information on our behalf under their own privacy
+                    practices.
                   </p>
                 </section>
 
