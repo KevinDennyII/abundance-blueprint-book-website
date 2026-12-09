@@ -80,6 +80,14 @@ export const LIBRARY_HOURS_URL =
   viteOptionalUrl(import.meta.env.VITE_LIBRARY_HOURS_URL) ??
   "https://letter.longmoneyconcepts.com/libraryhours";
 
+/**
+ * Reader page on the letter site — `/reader` redirect target.
+ * Override with VITE_LETTER_READER_URL if the path changes.
+ */
+export const LETTER_READER_URL =
+  viteOptionalUrl(import.meta.env.VITE_LETTER_READER_URL) ??
+  "https://letter.longmoneyconcepts.com/reader";
+
 /** Unlisted Cash Flow Intensive detail page (share after discovery; not linked from nav). */
 export const CASH_FLOW_INTENSIVE_PATH = "/cash-flow-intensive";
 

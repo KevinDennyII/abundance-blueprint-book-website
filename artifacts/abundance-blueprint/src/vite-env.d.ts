@@ -17,6 +17,8 @@ interface ImportMetaEnv {
   readonly VITE_GUIDE_WALKTHROUGH_URL?: string;
   /** Library Hours form on letter site — `/libraryhours` redirect. */
   readonly VITE_LIBRARY_HOURS_URL?: string;
+  /** Letter site reader page — `/reader` redirect. */
+  readonly VITE_LETTER_READER_URL?: string;
   /** CoachAccountable Kickoff Call booking URL (Cash Flow Intensive). */
   readonly VITE_CASH_FLOW_INTENSIVE_KICKOFF_URL?: string;
 }

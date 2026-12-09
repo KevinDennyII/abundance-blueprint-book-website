@@ -50,6 +50,7 @@ import { SeoProvider } from "@/lib/seo";
 import {
   GUIDE_WALKTHROUGH_URL,
   LETTER_PAGE_PATH,
+  LETTER_READER_URL,
   LIBRARY_HOURS_URL,
 } from "@/lib/social";
 
@@ -109,6 +110,9 @@ function Router() {
       </Route>
       <Route path="/libraryhours">
         <ExternalRedirect href={LIBRARY_HOURS_URL} />
+      </Route>
+      <Route path="/reader">
+        <ExternalRedirect href={LETTER_READER_URL} />
       </Route>
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />

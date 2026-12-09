@@ -72,6 +72,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/reader"
+  to = "https://letter.longmoneyconcepts.com/reader"
+  status = 301
+  force = true
+
 # Client-side routing (wouter)
 [[redirects]]
   from = "/*"
