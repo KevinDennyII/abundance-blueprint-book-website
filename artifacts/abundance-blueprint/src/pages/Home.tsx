@@ -58,13 +58,9 @@ export default function Home() {
               >
                 <motion.p
                   variants={fadeInUp}
-                  className="font-sans text-sm font-medium tracking-[0.18em] uppercase text-secondary mb-3"
+                  className="inline-block font-sans text-sm md:text-base font-semibold tracking-[0.2em] uppercase text-primary bg-secondary/25 px-3 py-1.5 rounded-md mb-4"
                 >
-                  Long Money Concepts
-                  <span className="mx-2.5 text-secondary/50" aria-hidden="true">
-                    ·
-                  </span>
-                  New book release
+                  New Book Release
                 </motion.p>
                 <motion.h1
                   variants={fadeInUp}
