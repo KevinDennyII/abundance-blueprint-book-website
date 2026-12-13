@@ -24,60 +24,86 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative pt-36 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+        {/* Hero — 3 columns: copy | cover | Chapter 1 signup */}
+        <section className="relative pt-32 pb-14 md:pt-36 md:pb-20 overflow-hidden">
           <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
           <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1.15fr)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="relative mx-auto w-[10.5rem] sm:w-[12rem] lg:w-[13.5rem] order-1"
+              >
+                <div className="absolute -inset-2 bg-gradient-to-tr from-secondary/20 to-primary/20 blur-xl rounded-full opacity-50" />
+                <Link
+                  href="/book"
+                  className="relative z-10 block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  aria-label="Explore Abundance Blueprint on the book page"
+                  data-testid="link-hero-book-cover"
+                >
+                  <img
+                    src={frontCover}
+                    alt="Abundance Blueprint book cover"
+                    className="w-full h-auto drop-shadow-xl rounded-sm transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </Link>
+              </motion.div>
+
               <motion.div
                 initial="hidden"
                 animate="visible"
                 variants={staggerContainer}
-                className="max-w-xl"
+                className="min-w-0 order-2"
               >
-                <motion.span
+                <motion.p
                   variants={fadeInUp}
-                  className="inline-block py-1 px-3 rounded-full bg-secondary/20 text-secondary-foreground text-sm font-medium tracking-wider uppercase mb-6"
+                  className="font-sans text-sm font-medium tracking-[0.18em] uppercase text-secondary mb-3"
                 >
-                  New Release
-                </motion.span>
+                  Long Money Concepts
+                  <span className="mx-2.5 text-secondary/50" aria-hidden="true">
+                    ·
+                  </span>
+                  New book release
+                </motion.p>
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-4xl md:text-5xl lg:text-6xl font-serif text-primary leading-tight mb-6"
+                  className="text-3xl md:text-4xl xl:text-5xl font-serif text-primary leading-[1.1] mb-3"
                 >
                   Abundance Blueprint
                 </motion.h1>
                 <motion.p
                   variants={fadeInUp}
-                  className="text-xl md:text-2xl text-secondary mb-4 font-serif"
+                  className="text-lg md:text-xl text-secondary mb-4 font-serif"
                 >
                   A Journey to Financial Harmony
                 </motion.p>
                 <motion.p
                   variants={fadeInUp}
-                  className="text-lg text-muted mb-8 leading-relaxed"
+                  className="text-base text-muted mb-5 leading-relaxed"
                 >
                   There&apos;s life beneath the numbers — a memoir-driven guide
                   to healing the story beneath the spending, debt, hustle, and
                   exhaustion.
                 </motion.p>
                 <motion.div variants={fadeInUp}>
-                  <EmailSignup />
+                  <Link
+                    href="/book"
+                    className="inline-block font-sans text-sm font-medium tracking-wide uppercase text-primary border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-colors"
+                    data-testid="link-hero-book-page"
+                  >
+                    Explore the book
+                  </Link>
                 </motion.div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative mx-auto max-w-sm md:max-w-md lg:max-w-lg"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+                className="min-w-0 w-full order-3 [&_>div]:max-w-none [&_>div]:mx-0"
               >
-                <div className="absolute -inset-4 bg-gradient-to-tr from-secondary/20 to-primary/20 blur-2xl rounded-full opacity-70" />
-                <img
-                  src={frontCover}
-                  alt="Abundance Blueprint Book Cover"
-                  className="w-full h-auto drop-shadow-2xl relative z-10 rounded-sm"
-                />
+                <EmailSignup />
               </motion.div>
             </div>
           </div>

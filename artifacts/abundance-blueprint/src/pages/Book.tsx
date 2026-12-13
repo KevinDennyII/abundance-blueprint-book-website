@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { PageMeta } from "@/lib/seo";
 import { KIT_BOOK_LAUNCH_URL } from "@/lib/social";
 import { motion } from "framer-motion";
+import { Library, Store } from "lucide-react";
 import frontCover from "@assets/AB_Front_Cover_1779852599997.png";
 import backCover from "@assets/AB_Back_Cover_1779852599997.png";
 
@@ -16,6 +17,48 @@ const staggerContainer = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
 };
+
+/** Amazon wordmark + smile — visual only; button stays inactive until launch. */
+function AmazonMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 36"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <text
+        x="4"
+        y="22"
+        fill="currentColor"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="22"
+        fontWeight="700"
+        letterSpacing="-0.5"
+      >
+        amazon
+      </text>
+      <path
+        d="M22 28c18 8 52 8 72-2"
+        fill="none"
+        stroke="#FF9900"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M88 22l8 4-2 8"
+        fill="none"
+        stroke="#FF9900"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const availabilityTileClass =
+  "flex flex-col items-center justify-center gap-2.5 min-h-[5.75rem] px-4 py-4 rounded-xl border cursor-not-allowed select-none";
 
 export default function Book() {
   return (
@@ -95,6 +138,83 @@ export default function Book() {
                       Join the Book Launch List
                     </a>
                   </Button>
+                </motion.div>
+
+                <motion.div
+                  variants={fadeInUp}
+                  className="mb-10"
+                  data-testid="book-coming-soon"
+                >
+                  <p className="font-sans font-medium text-sm tracking-widest uppercase text-secondary mb-3">
+                    Coming Soon
+                  </p>
+                  <p className="text-muted text-lg leading-relaxed mb-6">
+                    Abundance Blueprint is headed to Amazon, your local library,
+                    and bookstores everywhere — get ready to grab a copy wherever
+                    you love to read.
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <li>
+                      <div
+                        role="button"
+                        aria-disabled="true"
+                        tabIndex={-1}
+                        title="Available on Amazon — coming soon"
+                        className={`${availabilityTileClass} border-[#131921] bg-[#131921] text-white opacity-90`}
+                      >
+                        <AmazonMark className="h-8 w-[7.5rem]" />
+                        <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-white/55">
+                          Coming soon
+                        </span>
+                      </div>
+                    </li>
+                    <li>
+                      <div
+                        role="button"
+                        aria-disabled="true"
+                        tabIndex={-1}
+                        title="Request at your local library — coming soon"
+                        className={`${availabilityTileClass} border-border/80 bg-background/70 text-primary opacity-90`}
+                      >
+                        <Library
+                          className="h-8 w-8 text-secondary"
+                          strokeWidth={1.5}
+                          aria-hidden
+                        />
+                        <span className="font-serif text-lg leading-tight text-center">
+                          Local libraries
+                        </span>
+                        <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-muted">
+                          Request it
+                        </span>
+                      </div>
+                    </li>
+                    <li>
+                      <div
+                        role="button"
+                        aria-disabled="true"
+                        tabIndex={-1}
+                        title="Available at bookstores — coming soon"
+                        className={`${availabilityTileClass} border-border/80 bg-background/70 text-primary opacity-90`}
+                      >
+                        <Store
+                          className="h-8 w-8 text-secondary"
+                          strokeWidth={1.5}
+                          aria-hidden
+                        />
+                        <span className="font-serif text-lg leading-tight text-center">
+                          Bookstores
+                        </span>
+                        <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-muted">
+                          Coming soon
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                  <p className="text-sm text-muted/80 leading-relaxed">
+                    Ask your library to order it, or look for it wherever books
+                    are sold.
+                  </p>
                 </motion.div>
               </motion.div>
             </div>
