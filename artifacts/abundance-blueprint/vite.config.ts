@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import { hostRedirectsPlugin } from "./host-redirects";
 
 const rawPort = process.env.PORT;
 
@@ -57,6 +58,7 @@ const securityHeaders: Record<string, string> = {
 export default defineConfig({
   base: basePath,
   plugins: [
+    hostRedirectsPlugin(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

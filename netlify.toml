@@ -78,6 +78,32 @@
   status = 301
   force = true
 
+# QR short link — temporary so the destination can change later
+[[redirects]]
+  from = "/free"
+  to = "https://letter.longmoneyconcepts.com/free"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/free/"
+  to = "https://letter.longmoneyconcepts.com/free"
+  status = 302
+  force = true
+
+# Weekly Money Pulse signup (app stays at /pulse)
+[[redirects]]
+  from = "/pulse-signup"
+  to = "https://letter.longmoneyconcepts.com/pulse-signup"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pulse-signup/"
+  to = "https://letter.longmoneyconcepts.com/pulse-signup"
+  status = 301
+  force = true
+
 # Client-side routing (wouter)
 [[redirects]]
   from = "/*"

@@ -48,10 +48,12 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SeoProvider } from "@/lib/seo";
 import {
+  FREE_REDIRECT_URL,
   GUIDE_WALKTHROUGH_URL,
   LETTER_PAGE_PATH,
   LETTER_READER_URL,
   LIBRARY_HOURS_URL,
+  PULSE_SIGNUP_URL,
 } from "@/lib/social";
 
 const queryClient = new QueryClient();
@@ -94,6 +96,14 @@ function Router() {
       <Route path="/okayinaire" component={Okayinaire} />
       {/* Unlisted Weekly Money Pulse — Kit share URL only; not in nav. */}
       <Route path="/pulse" component={Pulse} />
+      {/* Weekly Money Pulse signup lives on the letter site. */}
+      <Route path="/pulse-signup">
+        <ExternalRedirect href={PULSE_SIGNUP_URL} />
+      </Route>
+      {/* QR short link — temporary redirect; destination can change later. */}
+      <Route path="/free">
+        <ExternalRedirect href={FREE_REDIRECT_URL} />
+      </Route>
       {/* The Long Money Letter — on-site archive of admin-published posts. */}
       <Route path="/letter/:slug" component={BlogPost} />
       <Route path="/letter" component={Blog} />

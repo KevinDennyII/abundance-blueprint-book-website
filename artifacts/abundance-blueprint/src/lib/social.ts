@@ -88,6 +88,23 @@ export const LETTER_READER_URL =
   viteOptionalUrl(import.meta.env.VITE_LETTER_READER_URL) ??
   "https://letter.longmoneyconcepts.com/reader";
 
+/**
+ * Free courses page on the letter site — `/free` temporary (302) redirect.
+ * QR codes use this path; override with VITE_FREE_REDIRECT_URL if the destination changes.
+ */
+export const FREE_REDIRECT_URL =
+  viteOptionalUrl(import.meta.env.VITE_FREE_REDIRECT_URL) ??
+  "https://letter.longmoneyconcepts.com/free";
+
+/**
+ * Weekly Money Pulse signup page on the letter site — `/pulse-signup` redirect.
+ * The Pulse app itself stays at {@link WEEKLY_MONEY_PULSE_APP_PATH}.
+ * Override with VITE_PULSE_SIGNUP_URL if the path changes.
+ */
+export const PULSE_SIGNUP_URL =
+  viteOptionalUrl(import.meta.env.VITE_PULSE_SIGNUP_URL) ??
+  "https://letter.longmoneyconcepts.com/pulse-signup";
+
 /** Unlisted Cash Flow Intensive detail page (share after discovery; not linked from nav). */
 export const CASH_FLOW_INTENSIVE_PATH = "/cash-flow-intensive";
 

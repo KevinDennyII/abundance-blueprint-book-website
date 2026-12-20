@@ -31,7 +31,7 @@ Website artifact config: [`artifacts/abundance-blueprint/.replit-artifact/artifa
    - Passkeys: `WEBAUTHN_RP_ID`, `WEBAUTHN_RP_NAME`, `WEBAUTHN_ORIGIN` (HTTPS + real domain in production)
 4. **Database:** Replit Database supplies `DATABASE_URL`. On API start the server creates missing tables, seeds page SEO defaults, and creates the first admin if `admins` is empty.
 5. Publish a new deployment (API Server + website).
-6. Smoke-test: `/contact`, `/readiness-assessment`, Chapter 1 signup, `/circle`, `/live`, `/pulse` (unlisted), `/admin/login`, Account password change, Admin → Page SEO.
+6. Smoke-test: `/contact`, `/readiness-assessment`, Chapter 1 signup, `/circle`, `/live`, `/pulse` (unlisted), `/pulse-signup` (letter signup), `/free` (302 to letter free courses), `/admin/login`, Account password change, Admin → Page SEO. `/review` stays unpublished until the Amazon listing URL arrives.
 
 ### Weekly Money Pulse after deploy
 
@@ -39,7 +39,7 @@ Configure Kit form confirmation / automation emails for the Weekly Pulse Busines
 
 `https://www.longmoneyconcepts.com/pulse`
 
-Library and Live already link to the Kit forms; `/pulse` itself is unlisted (`noindex`).
+Library and Live already link to the Kit forms; `/pulse` itself is unlisted (`noindex`). Public Pulse signup is `https://www.longmoneyconcepts.com/pulse-signup`, which redirects to the letter site.
 
 ---
 

@@ -189,6 +189,9 @@ Public Kit form / product URLs used by the SPA live in [`artifacts/abundance-blu
 | `/shop` | `/library` |
 | `/services` | `/work-with-me` |
 | `/blog`, `/articles` (+ slugs) | Letter site (`letter.longmoneyconcepts.com`) |
+| `/free` | Temporary 302 → `https://letter.longmoneyconcepts.com/free` (QR short link) |
+| `/pulse-signup` | `https://letter.longmoneyconcepts.com/pulse-signup` (Pulse app stays at `/pulse`) |
+| `/review` | Held until the Amazon listing URL is ready |
 
 ### API (selected)
 

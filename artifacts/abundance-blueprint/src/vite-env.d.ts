@@ -19,6 +19,10 @@ interface ImportMetaEnv {
   readonly VITE_LIBRARY_HOURS_URL?: string;
   /** Letter site reader page — `/reader` redirect. */
   readonly VITE_LETTER_READER_URL?: string;
+  /** Free courses page — `/free` temporary (302) redirect. */
+  readonly VITE_FREE_REDIRECT_URL?: string;
+  /** Weekly Money Pulse signup — `/pulse-signup` redirect. */
+  readonly VITE_PULSE_SIGNUP_URL?: string;
   /** CoachAccountable Kickoff Call booking URL (Cash Flow Intensive). */
   readonly VITE_CASH_FLOW_INTENSIVE_KICKOFF_URL?: string;
 }
