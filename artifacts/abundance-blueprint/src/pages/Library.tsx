@@ -1,369 +1,490 @@
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { ShopifyBuyCollection } from "@/components/ShopifyBuyCollection";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { ShopifyBuyProduct } from "@/components/ShopifyBuyProduct";
 import { usePageMotion } from "@/lib/page-motion";
 import { PageMeta } from "@/lib/seo";
-import { SHOPIFY_GUIDES, type GuideBadgeTone } from "@/lib/shopify-buy-button";
+import { SHOPIFY_GUIDES } from "@/lib/shopify-buy-button";
 import {
-  CRISIS_PAGE_PATH,
-  KIT_WEEKLY_PULSE_BUSINESS_FORM_URL,
-  KIT_WEEKLY_PULSE_PERSONAL_FORM_URL,
-  WORKSHOP_COMING_LABEL,
-  WORKSHOP_WAITLIST_URL,
-} from "@/lib/social";
+  CRISIS_CARD,
+  EVERYDAY_TOOL_CARDS,
+  FREE_TOOL_CARDS,
+  LIBRARY_SECTIONS,
+  type LibraryCard,
+  type LibrarySectionId,
+} from "@/lib/library-catalog";
+import { MERCH_SHOP_URL, WORKSHOP_WAITLIST_URL } from "@/lib/social";
 
 const CARD =
-  "flex flex-col rounded-xl border bg-white px-7 py-8 md:px-8 md:py-9 text-left shadow-sm";
+  "flex h-full flex-col gap-2.5 rounded-[18px] border border-[#E8DCC0] bg-white p-5 md:p-6 text-left";
 
-function SectionLabel({ children }: { children: ReactNode }) {
+type GuideConfig = (typeof SHOPIFY_GUIDES)[keyof typeof SHOPIFY_GUIDES];
+
+function CardKind({ children }: { children: ReactNode }) {
   return (
-    <p className="font-sans text-xs tracking-[0.2em] uppercase text-secondary mb-5">
+    <p className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#7D6420]">
       {children}
     </p>
   );
 }
 
-type BadgeTone = GuideBadgeTone | "outline";
-
-const BADGE_TONES: Record<BadgeTone, string> = {
-  solid:
-    "font-sans text-[11px] tracking-wider uppercase bg-primary text-primary-foreground px-3 py-1 rounded-full shrink-0",
-  outline:
-    "font-sans text-[11px] tracking-wider uppercase bg-card text-primary px-3 py-1 rounded-full border border-border shrink-0",
-  new: "font-sans text-[11px] tracking-wider uppercase bg-secondary text-secondary-foreground px-3 py-1 rounded-full shrink-0",
-};
-
-function StatusBadge({
+function CardAction({
+  href,
+  external,
   children,
-  tone = "solid",
 }: {
+  href: string | null;
+  external?: boolean;
   children: ReactNode;
-  tone?: BadgeTone;
 }) {
-  return <span className={BADGE_TONES[tone]}>{children}</span>;
+  const className =
+    "mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-primary px-3 text-center text-[15px] font-medium leading-snug text-primary-foreground";
+
+  if (!href) {
+    return (
+      <button type="button" className={`${className} opacity-50`} disabled>
+        {children}
+      </button>
+    );
+  }
+
+  if (external || href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
 }
 
-type GuideConfig = (typeof SHOPIFY_GUIDES)[keyof typeof SHOPIFY_GUIDES];
-
-type GuideOffer = {
-  variantId: string;
-  priceLabel: string;
-  nodeId: string;
-  buttonText: string;
-};
-
-function GuideOfferSlot({
-  label,
-  offer,
-  productId,
-  tone,
-}: {
-  label: string;
-  offer: GuideOffer;
-  productId: string;
-  tone: "solid" | "outline";
-}) {
+function LibraryItemCard({ card }: { card: LibraryCard }) {
   return (
-    <div className="rounded-lg bg-background px-4 py-4 flex flex-col gap-2">
-      <p className="font-sans text-[10px] tracking-wider uppercase text-muted">
-        {label}
-      </p>
-      {tone === "solid" ? (
-        <p className="font-serif text-lg text-primary">{offer.priceLabel}</p>
-      ) : (
-        <p className="text-sm text-muted">{offer.priceLabel}</p>
-      )}
-      <ShopifyBuyProduct
-        className="mt-auto shopify-buy-slot"
-        productId={productId}
-        variantId={offer.variantId}
-        nodeId={offer.nodeId}
-        buttonText={offer.buttonText}
-        tone={tone}
-      />
-    </div>
+    <article className={CARD}>
+      <CardKind>{card.kind}</CardKind>
+      <h3 className="font-serif text-[1.5rem] leading-[1.15] font-semibold text-primary">
+        {card.title}
+      </h3>
+      <p className="text-[15px] leading-relaxed text-[#5E534B]">{card.audience}</p>
+      <p className="text-sm font-medium text-primary">{card.price}</p>
+      <CardAction href={card.href} external={card.external}>
+        {card.actionLabel}
+      </CardAction>
+    </article>
   );
 }
 
 function GuideCard({
   guide,
-  fadeInUp,
+  onSeeGuide,
 }: {
   guide: GuideConfig;
-  fadeInUp: ReturnType<typeof usePageMotion>["fadeInUp"];
+  onSeeGuide: (guide: GuideConfig) => void;
 }) {
   return (
-    <motion.article
-      variants={fadeInUp}
-      className={`${CARD} border-secondary/40`}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-        <p className="font-sans text-xs tracking-[0.2em] uppercase text-secondary">
-          {guide.eyebrow}
+    <article className={CARD}>
+      <div className="flex items-center justify-between gap-3">
+        <CardKind>{guide.eyebrow}</CardKind>
+        {guide.badgeTone === "new" ? (
+          <span className="rounded-full bg-secondary px-2.5 py-1 font-sans text-[11px] font-semibold text-primary">
+            NEW
+          </span>
+        ) : null}
+      </div>
+      <h3 className="font-serif text-[1.5rem] leading-[1.15] font-semibold text-primary">
+        {guide.title}
+      </h3>
+      <p className="text-[15px] leading-relaxed text-[#5E534B]">{guide.audience}</p>
+      <p className="text-sm font-medium text-primary">{guide.priceLabel}</p>
+      <button
+        type="button"
+        className="mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-primary px-3 text-[15px] font-medium text-primary-foreground"
+        onClick={() => onSeeGuide(guide)}
+      >
+        See the guide
+      </button>
+    </article>
+  );
+}
+
+function CardRow({
+  columns,
+  swipeCount,
+  hideSwipeHint = false,
+  children,
+}: {
+  columns: 3 | 4;
+  swipeCount: number;
+  hideSwipeHint?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      {hideSwipeHint ? null : (
+        <p className="mb-3 text-right text-[13px] text-[#6E6259] md:hidden">
+          {swipeCount} · swipe →
         </p>
-        <StatusBadge tone={guide.badgeTone}>{guide.badge}</StatusBadge>
+      )}
+      <div
+        className={`library-card-row ${
+          columns === 3 ? "library-card-row-3" : "library-card-row-4"
+        }`}
+      >
+        {children}
       </div>
-      <h2 className="font-serif text-2xl text-primary mb-2">{guide.title}</h2>
-      <p className="font-sans text-sm text-muted mb-3">{guide.audience}</p>
-      <p className="text-muted leading-relaxed flex-1 mb-6">{guide.body}</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-border">
-        <GuideOfferSlot
-          label="Digital"
-          offer={guide.digital}
-          productId={guide.productId}
-          tone="solid"
-        />
-        <GuideOfferSlot
-          label="Print"
-          offer={guide.print}
-          productId={guide.productId}
-          tone="outline"
-        />
-      </div>
-    </motion.article>
+    </div>
   );
 }
 
 export default function Library() {
   const { fadeInUp, staggerContainer } = usePageMotion();
+  const [activeSection, setActiveSection] = useState<LibrarySectionId>("free");
+  const [selectedGuide, setSelectedGuide] = useState<GuideConfig | null>(null);
+
+  useEffect(() => {
+    const sections = LIBRARY_SECTIONS.map((section) =>
+      document.getElementById(section.id),
+    ).filter((node): node is HTMLElement => node !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const id = visible?.target.id;
+        if (id && LIBRARY_SECTIONS.some((section) => section.id === id)) {
+          setActiveSection(id as LibrarySectionId);
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0.15, 0.4, 0.7] },
+    );
+
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <PageMeta path="/library" />
       <Navbar />
 
-      <main className="flex-1 pt-32 md:pt-36">
-        <section className="py-16 md:py-24">
-          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+      <main className="flex-1 pt-[5.75rem] md:pt-36">
+        <aside
+          aria-labelledby="library-free-courses-heading"
+          className="border-y border-[#E6D3A8] bg-[#F4E6CD]"
+        >
+          <div className="container mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 md:flex-nowrap md:gap-6 md:px-6 md:py-3.5">
+            <h2
+              id="library-free-courses-heading"
+              className="w-full font-serif text-[0.95rem] leading-tight font-semibold text-primary md:w-auto md:text-lg"
+            >
+              Want all the free email courses?
+            </h2>
+            <p className="min-w-0 flex-1 text-[12px] leading-snug text-[#5E534B] md:text-sm">
+              Sign up once and get all four, one at a time.
+            </p>
+            <a
+              href="https://longmoneyconcepts.com/free"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] bg-primary px-3 text-[13px] font-medium text-primary-foreground md:min-h-12 md:px-5 md:text-[15px]"
+            >
+              Start my first course
+            </a>
+          </div>
+        </aside>
+
+        <section className="pb-16 md:pb-24">
+          <div className="container mx-auto px-4 md:px-6 max-w-6xl">
             <motion.div
               initial="hidden"
               animate="visible"
               variants={staggerContainer}
-              className="text-center mb-14 md:mb-16"
+              className="pt-4 md:pt-14 pb-4 md:pb-7 flex flex-col gap-2.5 md:gap-3.5"
             >
               <motion.p
                 variants={fadeInUp}
-                className="font-sans text-xs tracking-[0.2em] uppercase text-secondary mb-4"
+                className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]"
               >
                 Guides, tools &amp; programs
               </motion.p>
               <motion.h1
                 variants={fadeInUp}
-                className="font-serif text-4xl md:text-5xl lg:text-6xl text-primary mb-5"
+                className="font-serif text-[2.6rem] md:text-6xl leading-[1.05] font-semibold text-primary"
               >
                 The Long Money Library
               </motion.h1>
               <motion.p
                 variants={fadeInUp}
-                className="text-lg md:text-xl text-muted leading-relaxed max-w-2xl mx-auto"
+                className="text-base md:text-lg text-[#5E534B] leading-relaxed max-w-2xl"
               >
                 Guides, tools, and programs that map back to the HEALS™
                 framework, and the work of building real financial harmony.
               </motion.p>
             </motion.div>
+          </div>
 
-            <SectionLabel>Free · Start here</SectionLabel>
-            <motion.p
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-muted leading-relaxed mb-6 max-w-2xl"
-            >
-              No cost, no catch. Start with whichever fits where you are this
-              week.
-            </motion.p>
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 mb-12 md:mb-14"
-            >
-              <motion.article
-                variants={fadeInUp}
-                className="flex flex-col rounded-xl border border-border bg-card px-7 py-8 md:px-8 md:py-9 text-left"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                  <h2 className="font-serif text-2xl text-primary">
-                    Crisis resources
-                  </h2>
-                  <StatusBadge>Free</StatusBadge>
-                </div>
-                <p className="text-muted leading-relaxed flex-1 mb-6">
-                  If you&apos;re facing a financial emergency right now, start
-                  here. Practical, judgment-free guidance for the moment
-                  you&apos;re in.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border mt-auto">
-                  <Button
-                    asChild
-                    className="bg-primary text-primary-foreground"
-                  >
-                    <Link href={CRISIS_PAGE_PATH}>Stabilization Roadmap</Link>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <Link href={CRISIS_PAGE_PATH}>Resource Guide</Link>
-                  </Button>
-                </div>
-                <p className="text-sm text-muted/80 italic mt-4">
-                  A printed copy will be available soon, at printing cost only.
-                </p>
-              </motion.article>
-
-              <motion.article
-                variants={fadeInUp}
-                className="flex flex-col rounded-xl border border-secondary/40 bg-white px-8 py-9 md:px-10 md:py-10 text-left"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <h2 className="font-serif text-2xl md:text-[1.75rem] text-primary">
-                    The Weekly Pulse
-                  </h2>
-                  <StatusBadge>Free</StatusBadge>
-                </div>
-                <p className="text-muted leading-relaxed flex-1 mb-7">
-                  Money is alive. It comes in, it moves, it leaves. One short
-                  weekly check-in helps you notice where it&apos;s going before
-                  the month gets away from you.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
-                  <Button
-                    asChild
-                    className="bg-primary text-primary-foreground hover:bg-primary/90"
-                  >
+          <nav
+            aria-label="Library sections"
+            className="sticky top-[5.25rem] md:top-[7rem] z-40 border-b border-[#EDE3CF] bg-background/95 backdrop-blur-md"
+          >
+            <div className="container mx-auto max-w-6xl px-4 md:px-6">
+              <div className="library-section-tabs flex gap-2 overflow-x-auto py-3 md:flex-wrap md:overflow-visible">
+                {LIBRARY_SECTIONS.map((section) => {
+                  const active = activeSection === section.id;
+                  return (
                     <a
-                      href={KIT_WEEKLY_PULSE_BUSINESS_FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className={`shrink-0 rounded-full border px-4 py-3 text-sm font-medium transition-colors ${
+                        active
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-[#E1D3B3] bg-white text-primary hover:border-primary/40"
+                      }`}
                     >
-                      Business Edition
+                      {section.label}
                     </a>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <a
-                      href={KIT_WEEKLY_PULSE_PERSONAL_FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Personal Edition
-                    </a>
-                  </Button>
-                </div>
-                <p className="text-sm text-muted italic mt-5">
-                  Business Edition is built for irregular income: owners,
-                  owner-operators, and 1099 contractors.
+                  );
+                })}
+              </div>
+            </div>
+          </nav>
+
+          <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+            <section id="free" className="scroll-mt-40 md:scroll-mt-48 pt-5 md:pt-14 flex flex-col gap-5">
+              <div className="flex flex-col gap-2">
+                <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
+                  Free · Start here
                 </p>
-              </motion.article>
-            </motion.div>
+                <p className="text-[15px] leading-relaxed text-[#5E534B]">
+                  No cost, no catch. Start with whichever fits where you are this
+                  week.
+                </p>
+              </div>
 
-            <SectionLabel>Guides</SectionLabel>
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 mb-12 md:mb-14"
-            >
-              {(
-                Object.values(SHOPIFY_GUIDES) as GuideConfig[]
-              ).map((guide) => (
-                <GuideCard
-                  key={guide.productId}
-                  guide={guide}
-                  fadeInUp={fadeInUp}
-                />
-              ))}
-            </motion.div>
-
-            <SectionLabel>Programs</SectionLabel>
-            <motion.article
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className={`${CARD} border-border md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-14`}
-            >
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-start gap-3 mb-3">
-                  <p className="font-sans text-xs tracking-[0.2em] uppercase text-secondary">
-                    Self-paced
+              <article className="rounded-[18px] border border-[#E6D3A8] bg-[#F4E6CD] p-6 md:px-9 md:py-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-7">
+                <div className="flex-1 flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-serif text-[1.85rem] md:text-[2.1rem] leading-[1.15] font-semibold text-primary">
+                      {CRISIS_CARD.title}
+                    </h2>
+                    <span className="rounded-full bg-primary px-3 py-2 font-sans text-xs font-medium tracking-[0.1em] text-white">
+                      FREE
+                    </span>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-[#5E534B]">
+                    {CRISIS_CARD.audience}
                   </p>
-                  <StatusBadge tone="outline">{WORKSHOP_COMING_LABEL}</StatusBadge>
+                  <p className="text-sm leading-relaxed text-[#5E534B]">
+                    {CRISIS_CARD.includes}
+                  </p>
                 </div>
-                <h2 className="font-serif text-2xl text-primary mb-3">
-                  Financial Foundations Workshop
-                </h2>
-                <p className="text-muted leading-relaxed max-w-xl">
-                  Build real confidence with structure and clear guidance,
-                  grounded in the same five foundations, on your own schedule.
-                </p>
-              </div>
-              <div className="flex flex-col items-stretch sm:items-end gap-3 shrink-0">
-                <p className="text-muted text-sm sm:text-right">
-                  Price announced at launch
-                </p>
-                {WORKSHOP_WAITLIST_URL ? (
-                  <Button asChild variant="outline">
-                    <a
-                      href={WORKSHOP_WAITLIST_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Join the Waitlist
-                    </a>
-                  </Button>
-                ) : (
-                  <Button variant="outline" disabled>
-                    Join the Waitlist
-                  </Button>
-                )}
-              </div>
-            </motion.article>
+                <Link
+                  href={CRISIS_CARD.href}
+                  className="inline-flex min-h-12 w-full md:w-[280px] items-center justify-center rounded-[10px] bg-primary px-3 text-[15px] font-medium text-primary-foreground"
+                >
+                  {CRISIS_CARD.actionLabel}
+                </Link>
+              </article>
 
-            <SectionLabel>Merch</SectionLabel>
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="rounded-xl border border-secondary/40 bg-white px-7 py-8 md:px-8 md:py-9 shadow-sm"
-            >
-              <div className="mb-6 max-w-2xl">
-                <h2 className="font-serif text-2xl text-primary mb-2">
-                  Long Money Shop
+              <div className="flex items-baseline justify-between gap-3 md:hidden">
+                <h2 className="font-serif text-[1.35rem] font-semibold text-primary">
+                  More free tools
                 </h2>
-                <p className="text-muted leading-relaxed">
-                  Everyday pieces carrying the words already part of how you
-                  think about money.
+                <p className="text-[13px] text-[#6E6259]">
+                  {FREE_TOOL_CARDS.length} · swipe →
                 </p>
               </div>
-              <div className="pt-4 border-t border-border">
-                <ShopifyBuyCollection
-                  className="shopify-merch-collection min-h-[8rem]"
-                  data-testid="shopify-merch-collection"
-                />
-              </div>
-            </motion.div>
+              <CardRow columns={4} swipeCount={FREE_TOOL_CARDS.length} hideSwipeHint>
+                {FREE_TOOL_CARDS.map((card) => (
+                  <LibraryItemCard key={card.id} card={card} />
+                ))}
+              </CardRow>
+            </section>
 
-            <motion.p
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center text-muted italic mt-12 py-6 border border-dashed border-secondary/40 rounded-xl"
-            >
-              More additions to the Library are on the way.
-            </motion.p>
+            <section id="tools" className="scroll-mt-40 md:scroll-mt-48 pt-10 md:pt-14 flex flex-col gap-5">
+              <div className="flex flex-col gap-2">
+                <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
+                  Everyday tools
+                </p>
+                <p className="hidden md:block text-[15px] leading-relaxed text-[#5E534B]">
+                  Small tools for the money moments that come up every month.
+                </p>
+              </div>
+              <CardRow columns={4} swipeCount={EVERYDAY_TOOL_CARDS.length}>
+                {EVERYDAY_TOOL_CARDS.map((card) => (
+                  <LibraryItemCard key={card.id} card={card} />
+                ))}
+              </CardRow>
+            </section>
+
+            <section id="guides" className="scroll-mt-40 md:scroll-mt-48 pt-10 md:pt-14 flex flex-col gap-5">
+              <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
+                Guides
+              </p>
+              <CardRow columns={3} swipeCount={Object.keys(SHOPIFY_GUIDES).length}>
+                {(Object.values(SHOPIFY_GUIDES) as GuideConfig[]).map((guide) => (
+                  <GuideCard
+                    key={guide.productId}
+                    guide={guide}
+                    onSeeGuide={setSelectedGuide}
+                  />
+                ))}
+              </CardRow>
+              <p className="text-sm leading-relaxed text-[#5E534B]">
+                Print prices plus MD sales tax.{" "}
+                <strong className="text-primary">Bought a guide?</strong> Join{" "}
+                <Link
+                  href="/libraryhours"
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  Library Hours
+                </Link>
+                , a free monthly Q&amp;A, or book a{" "}
+                <Link
+                  href="/walkthrough"
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  Guide Walkthrough
+                </Link>{" "}
+                ($149).
+              </p>
+            </section>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-10 md:pt-14">
+              <section id="programs" className="scroll-mt-40 md:scroll-mt-48 flex flex-col gap-5">
+                <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
+                  Programs
+                </p>
+                <article className={CARD}>
+                  <CardKind>Self-paced · Coming soon</CardKind>
+                  <h3 className="font-serif text-[1.5rem] leading-[1.15] font-semibold text-primary">
+                    Financial Foundations Workshop
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#5E534B]">
+                    Build real confidence with structure and clear guidance,
+                    grounded in the same five foundations, on your own schedule.
+                  </p>
+                  <p className="text-sm font-medium text-primary">$97</p>
+                  {WORKSHOP_WAITLIST_URL ? (
+                    <CardAction href={WORKSHOP_WAITLIST_URL} external>
+                      Join the waitlist
+                    </CardAction>
+                  ) : (
+                    <Button variant="outline" disabled className="mt-auto min-h-12 rounded-[10px]">
+                      Join the waitlist
+                    </Button>
+                  )}
+                </article>
+              </section>
+
+              <section id="shop" className="scroll-mt-40 md:scroll-mt-48 flex flex-col gap-5">
+                <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420] md:text-[#7D6420]">
+                  Shop
+                </p>
+                <article className="flex h-full flex-col gap-2.5 rounded-[18px] bg-primary p-6 text-left">
+                  <p className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EFD88A] md:hidden">
+                    Merch
+                  </p>
+                  <h2 className="font-serif text-[1.75rem] leading-[1.15] font-semibold text-white">
+                    Long Money Shop
+                  </h2>
+                  <p className="text-[15px] leading-relaxed text-[#E6DDF0]">
+                    Everyday pieces carrying the words already part of how you
+                    think about money.
+                  </p>
+                  <a
+                    href={MERCH_SHOP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto self-start py-3 text-[15px] font-medium text-[#EFD88A]"
+                  >
+                    Visit the shop →
+                  </a>
+                </article>
+              </section>
+            </div>
           </div>
         </section>
       </main>
 
       <Footer />
+
+      <Dialog
+        open={selectedGuide !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedGuide(null);
+        }}
+      >
+        <DialogContent className="bg-background sm:rounded-[18px]">
+          {selectedGuide ? (
+            <>
+              <DialogHeader>
+                <DialogTitle className="font-serif text-2xl text-primary">
+                  {selectedGuide.title}
+                </DialogTitle>
+                <DialogDescription className="text-[#5E534B]">
+                  Choose digital or print. Print prices plus MD sales tax.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-lg bg-white border border-[#E8DCC0] px-4 py-4 flex flex-col gap-2">
+                  <p className="font-sans text-[10px] tracking-wider uppercase text-[#7D6420]">
+                    Digital
+                  </p>
+                  <p className="font-serif text-lg text-primary">
+                    {selectedGuide.digital.priceLabel}
+                  </p>
+                  <ShopifyBuyProduct
+                    className="mt-auto shopify-buy-slot"
+                    productId={selectedGuide.productId}
+                    variantId={selectedGuide.digital.variantId}
+                    nodeId={selectedGuide.digital.nodeId}
+                    buttonText={selectedGuide.digital.buttonText}
+                    tone="solid"
+                  />
+                </div>
+                <div className="rounded-lg bg-white border border-[#E8DCC0] px-4 py-4 flex flex-col gap-2">
+                  <p className="font-sans text-[10px] tracking-wider uppercase text-[#7D6420]">
+                    Print
+                  </p>
+                  <p className="text-sm text-primary">
+                    {selectedGuide.print.priceLabel}
+                  </p>
+                  <ShopifyBuyProduct
+                    className="mt-auto shopify-buy-slot"
+                    productId={selectedGuide.productId}
+                    variantId={selectedGuide.print.variantId}
+                    nodeId={selectedGuide.print.nodeId}
+                    buttonText={selectedGuide.print.buttonText}
+                    tone="outline"
+                  />
+                </div>
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

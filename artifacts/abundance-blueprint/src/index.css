@@ -153,3 +153,50 @@
   max-width: 100% !important;
   min-height: 44px !important;
 }
+
+/* Library phone rows: one swipeable strip of cards. Desktop becomes a grid. */
+.library-card-row {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.library-card-row::-webkit-scrollbar,
+.library-section-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.library-section-tabs {
+  scrollbar-width: none;
+}
+
+.library-card-row > * {
+  flex: 0 0 17rem;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .library-card-row {
+    display: grid;
+    overflow: visible;
+    padding-bottom: 0;
+    scroll-snap-type: none;
+  }
+
+  .library-card-row > * {
+    flex: unset;
+    min-width: 0;
+  }
+
+  .library-card-row-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .library-card-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

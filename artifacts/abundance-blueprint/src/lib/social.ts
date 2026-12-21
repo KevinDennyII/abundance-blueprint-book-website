@@ -116,6 +116,15 @@ export const CASH_FLOW_INTENSIVE_KICKOFF_URL = viteOptionalUrl(
   import.meta.env.VITE_CASH_FLOW_INTENSIVE_KICKOFF_URL,
 );
 
+/** On-site short link for the free email-course bundle. */
+export const FREE_COURSES_PATH = "/free";
+
+/** On-site short link for Weekly Money Pulse signup. The app stays at `/pulse`. */
+export const PULSE_SIGNUP_PATH = "/pulse-signup";
+
+/** Public merch storefront. */
+export const MERCH_SHOP_URL = "https://longmoneyconcepts.printful.me/";
+
 /** Hosted crisis PDFs — free, no signup. Library cards route to `/crisis`. */
 export const CRISIS_PAGE_PATH = "/crisis";
 export const CRISIS_STABILIZATION_ROADMAP_URL =

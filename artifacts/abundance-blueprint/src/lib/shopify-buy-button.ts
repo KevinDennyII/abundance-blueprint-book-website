@@ -49,7 +49,8 @@ export const SHOPIFY_GUIDES = {
     title: "Your Payment Is Not Your Price",
     eyebrow: "Guide + workbook",
     audience:
-      "For people who can make their payments but feel buried by debt",
+      "For people who can make their payments but feel buried by debt.",
+    priceLabel: "Digital $47 · Print $61",
     body: "See what your debt is really costing you, choose a payoff plan you'll stick with, and enjoy your life along the way. Then learn to borrow on purpose, so you never end up back here.",
     badge: "New",
     badgeTone: "new" as GuideBadgeTone,
@@ -61,7 +62,7 @@ export const SHOPIFY_GUIDES = {
     },
     print: {
       variantId: "68046076444781",
-      priceLabel: "Print on demand",
+      priceLabel: "$61",
       nodeId: "shopify-payment-print",
       buttonText: "Buy Print",
     },
@@ -70,7 +71,9 @@ export const SHOPIFY_GUIDES = {
     productId: "15414445080685",
     title: "Financial Foundations",
     eyebrow: "Guide + workbook",
-    audience: "For anyone building their footing",
+    audience:
+      "For anyone building their footing. Five foundations, plain-language teaching, real journal space.",
+    priceLabel: "Digital $27 · Print $31",
     body: "A guide and workbook with five foundations, plain-language teaching, and real journal space to make it yours.",
     badge: "Available now",
     badgeTone: "solid" as GuideBadgeTone,
@@ -82,7 +85,7 @@ export const SHOPIFY_GUIDES = {
     },
     print: {
       variantId: "67895110959213",
-      priceLabel: "Print on demand",
+      priceLabel: "$31",
       nodeId: "shopify-ff-print",
       buttonText: "Buy Print",
     },
@@ -91,7 +94,9 @@ export const SHOPIFY_GUIDES = {
     productId: "15414428663917",
     title: "Your Business Is Not Your ATM",
     eyebrow: "Guide + workbook",
-    audience: "For business owners, owner-operators & 1099 contractors",
+    audience:
+      "For business owners, owner-operators & 1099 contractors. Separate what the business earns from what you live on.",
+    priceLabel: "Digital $47 · Print $61",
     body: "Separate what the business earns from what you live on. Learn to treat taxes as a regular weekly bill instead of a yearly surprise, and pay yourself on purpose.",
     badge: "Available now",
     badgeTone: "solid" as GuideBadgeTone,
@@ -103,7 +108,7 @@ export const SHOPIFY_GUIDES = {
     },
     print: {
       variantId: "67895102996589",
-      priceLabel: "Print on demand",
+      priceLabel: "$61",
       nodeId: "shopify-atm-print",
       buttonText: "Buy Print",
     },

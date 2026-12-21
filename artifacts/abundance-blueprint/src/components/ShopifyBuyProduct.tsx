@@ -3,7 +3,10 @@ import {
   SHOPIFY_MONEY_FORMAT,
   shopifyProductButtonOptions,
 } from "@/lib/shopify-buy-button";
-import { mountShopifyBuyComponent } from "@/lib/shopify-buy-loader";
+import {
+  mountShopifyBuyComponent,
+  releaseShopifyBuyNode,
+} from "@/lib/shopify-buy-loader";
 
 type ShopifyBuyProductProps = {
   productId: string;
@@ -50,6 +53,7 @@ export function ShopifyBuyProduct({
 
     return () => {
       cancelled = true;
+      releaseShopifyBuyNode(nodeId);
     };
   }, [buttonText, nodeId, productId, tone, variantId]);
 

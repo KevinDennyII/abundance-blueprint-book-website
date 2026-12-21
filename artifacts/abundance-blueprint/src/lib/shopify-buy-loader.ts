@@ -32,6 +32,10 @@ declare global {
 /** Prevents duplicate mounts across Strict Mode remounts. */
 const mountedShopifyNodes = new Set<string>();
 
+export function releaseShopifyBuyNode(nodeId: string) {
+  mountedShopifyNodes.delete(nodeId);
+}
+
 export function loadBuyButtonScript(): Promise<void> {
   if (window.ShopifyBuy?.UI) {
     return Promise.resolve();
