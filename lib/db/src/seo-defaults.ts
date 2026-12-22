@@ -44,7 +44,7 @@ export const staticPageMetaDefaults: PageMetaDefault[] = [
     path: "/crisis",
     title: "Crisis Resources — Free Downloads | Long Money Concepts",
     description:
-      "Free crisis stabilization resources from Long Money Concepts — download the Stabilization Roadmap and Resource Guide with no signup required.",
+      "Free crisis stabilization resources from Long Money Concepts — download the Stabilization Roadmap and Crisis Stabilization Guide with no signup required.",
   },
   {
     path: "/work-with-me",

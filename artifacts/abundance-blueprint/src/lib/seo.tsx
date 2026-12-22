@@ -46,7 +46,7 @@ export const STATIC_PAGE_META: Record<string, PublicPageSeo> = {
   "/crisis": {
     title: "Crisis Resources — Free Downloads | Long Money Concepts",
     description:
-      "Free crisis stabilization resources from Long Money Concepts — download the Stabilization Roadmap and Resource Guide with no signup required.",
+      "Free crisis stabilization resources from Long Money Concepts — download the Stabilization Roadmap and Crisis Stabilization Guide with no signup required.",
   },
   "/work-with-me": {
     title: "Work With Me — HEALS™ Services | Long Money Concepts",

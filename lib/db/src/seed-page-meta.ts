@@ -50,7 +50,7 @@ const previousDefaultsByPath: Record<
     {
       title: "Crisis Resources — Free Downloads | Abundance Blueprint",
       description:
-        "Free crisis stabilization resources — download the Stabilization Roadmap and Resource Guide with no signup required.",
+        "Free crisis stabilization resources — download the Stabilization Roadmap and Crisis Stabilization Guide with no signup required.",
     },
   ],
   "/work-with-me": [

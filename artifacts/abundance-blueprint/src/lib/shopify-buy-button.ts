@@ -123,6 +123,7 @@ export const SHOPIFY_CRISIS_PRINT = {
   productId: "15624813740141",
   variantId: "68826962460781",
   nodeId: "shopify-crisis-print",
+  pageNodeId: "shopify-crisis-print-page",
   buttonText: "Add the printed guide to cart",
 } as const;
 

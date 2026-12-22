@@ -150,6 +150,10 @@ export const CRISIS_STABILIZATION_ROADMAP_URL =
   "/crisis/crisis-stabilization-roadmap.pdf";
 export const CRISIS_RESOURCE_GUIDE_URL = "/crisis/crisis-resource-guide.pdf";
 
+/** Letter-site signup for the free Crisis Stabilization email course. */
+export const CRISIS_STEADY_COURSE_URL =
+  "https://letter.longmoneyconcepts.com/steady";
+
 /**
  * On-site Letter index — mirrors published Kit creator posts
  * (letter.longmoneyconcepts.com) via API sync into Postgres.

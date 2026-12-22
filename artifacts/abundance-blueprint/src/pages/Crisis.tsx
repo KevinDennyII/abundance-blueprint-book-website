@@ -3,22 +3,25 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
+import { ShopifyBuyProduct } from "@/components/ShopifyBuyProduct";
 import { usePageMotion } from "@/lib/page-motion";
 import { PageMeta } from "@/lib/seo";
+import { SHOPIFY_CRISIS_PRINT } from "@/lib/shopify-buy-button";
 import {
   CRISIS_RESOURCE_GUIDE_URL,
   CRISIS_STABILIZATION_ROADMAP_URL,
+  CRISIS_STEADY_COURSE_URL,
 } from "@/lib/social";
 
 const DOWNLOADS = [
   {
-    title: "Crisis Stabilization Roadmap",
+    title: "Stabilization Roadmap",
     body: "A clear first path when money feels unstable — what to do now, next, and this week.",
     href: CRISIS_STABILIZATION_ROADMAP_URL,
     tone: "solid" as const,
   },
   {
-    title: "Crisis Resource Guide",
+    title: "Crisis Stabilization Guide",
     body: "Supporting resources and next steps when you need steady ground under you.",
     href: CRISIS_RESOURCE_GUIDE_URL,
     tone: "outline" as const,
@@ -91,17 +94,56 @@ export default function Crisis() {
                         : "shrink-0"
                     }
                   >
-                    <a
-                      href={item.href}
-                      download
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href={item.href} download>
                       Download PDF
                     </a>
                   </Button>
                 </motion.article>
               ))}
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="mt-10 flex flex-col items-center gap-3"
+            >
+              <p className="text-center text-muted">
+                Printed copy available at printing cost
+              </p>
+              <div className="w-full max-w-[280px]">
+                <ShopifyBuyProduct
+                  className="shopify-buy-slot shopify-buy-slot-card"
+                  productId={SHOPIFY_CRISIS_PRINT.productId}
+                  variantId={SHOPIFY_CRISIS_PRINT.variantId}
+                  nodeId={SHOPIFY_CRISIS_PRINT.pageNodeId}
+                  buttonText={SHOPIFY_CRISIS_PRINT.buttonText}
+                  tone="outline"
+                  layout="card"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="mt-12 text-center"
+            >
+              <p className="text-lg text-primary leading-relaxed max-w-2xl mx-auto">
+                Want someone to walk with you through the next few weeks? Get
+                the free Crisis Stabilization email course
+              </p>
+              <a
+                href={CRISIS_STEADY_COURSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-primary px-5 text-center text-[15px] font-medium leading-snug text-primary-foreground"
+              >
+                Get the free Crisis Stabilization email course
+              </a>
             </motion.div>
 
             <motion.p
