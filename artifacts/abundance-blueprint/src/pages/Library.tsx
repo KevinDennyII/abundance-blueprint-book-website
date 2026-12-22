@@ -17,9 +17,10 @@ import { PageMeta } from "@/lib/seo";
 import { SHOPIFY_CRISIS_PRINT, SHOPIFY_GUIDES } from "@/lib/shopify-buy-button";
 import {
   CRISIS_CARD,
-  EVERYDAY_TOOL_CARDS,
   FREE_TOOL_CARDS,
   LIBRARY_SECTIONS,
+  VISIBLE_EVERYDAY_TOOL_CARDS,
+  VISIBLE_LIBRARY_SECTIONS,
   type LibraryCard,
   type LibrarySectionId,
 } from "@/lib/library-catalog";
@@ -280,7 +281,7 @@ export default function Library() {
           >
             <div className="container mx-auto max-w-6xl px-4 md:px-6">
               <div className="library-section-tabs flex gap-2 overflow-x-auto py-3 md:flex-wrap md:overflow-visible">
-                {LIBRARY_SECTIONS.map((section) => {
+                {VISIBLE_LIBRARY_SECTIONS.map((section) => {
                   const active = activeSection === section.id;
                   return (
                     <a
@@ -363,21 +364,26 @@ export default function Library() {
               </CardRow>
             </section>
 
-            <section id="tools" className="scroll-mt-40 md:scroll-mt-48 pt-10 md:pt-14 flex flex-col gap-5">
-              <div className="flex flex-col gap-2">
-                <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
-                  Everyday tools
-                </p>
-                <p className="hidden md:block text-[15px] leading-relaxed text-[#5E534B]">
-                  Small tools for the money moments that come up every month.
-                </p>
-              </div>
-              <CardRow columns={4} swipeCount={EVERYDAY_TOOL_CARDS.length}>
-                {EVERYDAY_TOOL_CARDS.map((card) => (
-                  <LibraryItemCard key={card.id} card={card} />
-                ))}
-              </CardRow>
-            </section>
+            {VISIBLE_EVERYDAY_TOOL_CARDS.length > 0 ? (
+              <section id="tools" className="scroll-mt-40 md:scroll-mt-48 pt-10 md:pt-14 flex flex-col gap-5">
+                <div className="flex flex-col gap-2">
+                  <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">
+                    Everyday Tools
+                  </p>
+                  <p className="text-[15px] leading-relaxed text-[#5E534B]">
+                    Small tools for the money moments that come up every month.
+                  </p>
+                </div>
+                <CardRow
+                  columns={4}
+                  swipeCount={VISIBLE_EVERYDAY_TOOL_CARDS.length}
+                >
+                  {VISIBLE_EVERYDAY_TOOL_CARDS.map((card) => (
+                    <LibraryItemCard key={card.id} card={card} />
+                  ))}
+                </CardRow>
+              </section>
+            ) : null}
 
             <section id="guides" className="scroll-mt-40 md:scroll-mt-48 pt-10 md:pt-14 flex flex-col gap-5">
               <p className="font-sans text-xs font-semibold tracking-[0.22em] uppercase text-[#7D6420]">

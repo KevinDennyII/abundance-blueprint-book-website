@@ -8,7 +8,7 @@ import {
 
 export const LIBRARY_SECTIONS = [
   { id: "free", label: "Start here" },
-  { id: "tools", label: "Everyday tools" },
+  { id: "tools", label: "Everyday Tools" },
   { id: "guides", label: "Guides" },
   { id: "programs", label: "Programs" },
   { id: "shop", label: "Shop" },
@@ -87,7 +87,10 @@ export const FREE_TOOL_CARDS: readonly LibraryCard[] = [
   },
 ];
 
-/** Paid everyday tools — checkout URLs land here when the client sends them. */
+/**
+ * Paid everyday tools. A card stays hidden until its checkout link is set.
+ * Collection: https://9uqgh1-a9.myshopify.com/collections/everyday-tools
+ */
 export const EVERYDAY_TOOL_CARDS: readonly LibraryCard[] = [
   {
     id: "split-planner",
@@ -122,11 +125,20 @@ export const EVERYDAY_TOOL_CARDS: readonly LibraryCard[] = [
     title: "Broke on Purpose",
     audience:
       "A chosen season, with an end date. Cut back on purpose, not out of panic.",
-    price: "$37 · Worksheet included",
+    price: "$37 · 21-day email course, worksheet included",
     actionLabel: "Start the course",
     href: null,
   },
 ];
+
+export const VISIBLE_EVERYDAY_TOOL_CARDS = EVERYDAY_TOOL_CARDS.filter(
+  (card) => Boolean(card.href),
+);
+
+export const VISIBLE_LIBRARY_SECTIONS = LIBRARY_SECTIONS.filter(
+  (section) =>
+    section.id !== "tools" || VISIBLE_EVERYDAY_TOOL_CARDS.length > 0,
+);
 
 export const CRISIS_CARD = {
   title: "Crisis resources",
