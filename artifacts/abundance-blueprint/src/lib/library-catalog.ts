@@ -1,6 +1,8 @@
 import {
   CRISIS_PAGE_PATH,
-  FREE_COURSES_PATH,
+  DEBT_COST_COURSE_URL,
+  MONEY_STORY_COURSE_URL,
+  OKAYINAIRE_NUMBER_URL,
   PULSE_SIGNUP_PATH,
 } from "@/lib/social";
 
@@ -14,6 +16,13 @@ export const LIBRARY_SECTIONS = [
 
 export type LibrarySectionId = (typeof LIBRARY_SECTIONS)[number]["id"];
 
+export type LibraryCardAction = {
+  label: string;
+  href: string | null;
+  external?: boolean;
+  download?: boolean;
+};
+
 export type LibraryCard = {
   id: string;
   kind: string;
@@ -23,6 +32,8 @@ export type LibraryCard = {
   actionLabel: string;
   href: string | null;
   external?: boolean;
+  download?: boolean;
+  secondaryAction?: LibraryCardAction;
 };
 
 export const FREE_TOOL_CARDS: readonly LibraryCard[] = [
@@ -44,7 +55,8 @@ export const FREE_TOOL_CARDS: readonly LibraryCard[] = [
       "Before you change what you do with money, understand where your habits came from.",
     price: "Free · delivered by email",
     actionLabel: "Start the course",
-    href: FREE_COURSES_PATH,
+    href: MONEY_STORY_COURSE_URL,
+    external: true,
   },
   {
     id: "okayinaire-number",
@@ -54,7 +66,8 @@ export const FREE_TOOL_CARDS: readonly LibraryCard[] = [
       "You don't have to be rich to be okay. Find out what okay actually costs for your life.",
     price: "Free · worksheet + course",
     actionLabel: "Find your number",
-    href: FREE_COURSES_PATH,
+    href: OKAYINAIRE_NUMBER_URL,
+    external: true,
   },
   {
     id: "debt-cost",
@@ -64,7 +77,13 @@ export const FREE_TOOL_CARDS: readonly LibraryCard[] = [
       "For when the payments get made but the debt still feels heavy. See the real cost in plain numbers.",
     price: "Free · 2-page worksheet",
     actionLabel: "Get the worksheet",
-    href: FREE_COURSES_PATH,
+    href: null,
+    download: true,
+    secondaryAction: {
+      label: "Start the course",
+      href: DEBT_COST_COURSE_URL,
+      external: true,
+    },
   },
 ];
 

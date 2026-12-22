@@ -14,6 +14,7 @@ type ShopifyBuyProductProps = {
   nodeId: string;
   buttonText: string;
   tone?: "solid" | "outline";
+  layout?: "dialog" | "card";
   className?: string;
 };
 
@@ -24,6 +25,7 @@ export function ShopifyBuyProduct({
   nodeId,
   buttonText,
   tone = "solid",
+  layout = "dialog",
   className,
 }: ShopifyBuyProductProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export function ShopifyBuyProduct({
           variantId,
           node,
           moneyFormat: SHOPIFY_MONEY_FORMAT,
-          options: shopifyProductButtonOptions(buttonText, tone),
+          options: shopifyProductButtonOptions(buttonText, tone, layout),
         });
       },
     }).catch((err) => {
@@ -55,7 +57,7 @@ export function ShopifyBuyProduct({
       cancelled = true;
       releaseShopifyBuyNode(nodeId);
     };
-  }, [buttonText, nodeId, productId, tone, variantId]);
+  }, [buttonText, layout, nodeId, productId, tone, variantId]);
 
   return (
     <div

@@ -14,7 +14,7 @@ import {
 import { ShopifyBuyProduct } from "@/components/ShopifyBuyProduct";
 import { usePageMotion } from "@/lib/page-motion";
 import { PageMeta } from "@/lib/seo";
-import { SHOPIFY_GUIDES } from "@/lib/shopify-buy-button";
+import { SHOPIFY_CRISIS_PRINT, SHOPIFY_GUIDES } from "@/lib/shopify-buy-button";
 import {
   CRISIS_CARD,
   EVERYDAY_TOOL_CARDS,
@@ -41,20 +41,34 @@ function CardKind({ children }: { children: ReactNode }) {
 function CardAction({
   href,
   external,
+  download,
+  tone = "solid",
   children,
 }: {
   href: string | null;
   external?: boolean;
+  download?: boolean;
+  tone?: "solid" | "outline";
   children: ReactNode;
 }) {
   const className =
-    "mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-primary px-3 text-center text-[15px] font-medium leading-snug text-primary-foreground";
+    tone === "outline"
+      ? "inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-primary bg-white px-3 text-center text-[15px] font-medium leading-snug text-primary"
+      : "inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-primary px-3 text-center text-[15px] font-medium leading-snug text-primary-foreground";
 
   if (!href) {
     return (
       <button type="button" className={`${className} opacity-50`} disabled>
         {children}
       </button>
+    );
+  }
+
+  if (download) {
+    return (
+      <a href={href} download className={className}>
+        {children}
+      </a>
     );
   }
 
@@ -87,9 +101,25 @@ function LibraryItemCard({ card }: { card: LibraryCard }) {
       </h3>
       <p className="text-[15px] leading-relaxed text-[#5E534B]">{card.audience}</p>
       <p className="text-sm font-medium text-primary">{card.price}</p>
-      <CardAction href={card.href} external={card.external}>
-        {card.actionLabel}
-      </CardAction>
+      <div className="mt-auto flex flex-col gap-2">
+        <CardAction
+          href={card.href}
+          external={card.external}
+          download={card.download}
+        >
+          {card.actionLabel}
+        </CardAction>
+        {card.secondaryAction ? (
+          <CardAction
+            href={card.secondaryAction.href}
+            external={card.secondaryAction.external}
+            download={card.secondaryAction.download}
+            tone="outline"
+          >
+            {card.secondaryAction.label}
+          </CardAction>
+        ) : null}
+      </div>
     </article>
   );
 }
@@ -299,12 +329,23 @@ export default function Library() {
                     {CRISIS_CARD.includes}
                   </p>
                 </div>
-                <Link
-                  href={CRISIS_CARD.href}
-                  className="inline-flex min-h-12 w-full md:w-[280px] items-center justify-center rounded-[10px] bg-primary px-3 text-[15px] font-medium text-primary-foreground"
-                >
-                  {CRISIS_CARD.actionLabel}
-                </Link>
+                <div className="flex w-full flex-col gap-2 md:w-[280px]">
+                  <Link
+                    href={CRISIS_CARD.href}
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-primary px-3 text-center text-[15px] font-medium leading-snug text-primary-foreground"
+                  >
+                    {CRISIS_CARD.actionLabel}
+                  </Link>
+                  <ShopifyBuyProduct
+                    className="shopify-buy-slot shopify-buy-slot-card"
+                    productId={SHOPIFY_CRISIS_PRINT.productId}
+                    variantId={SHOPIFY_CRISIS_PRINT.variantId}
+                    nodeId={SHOPIFY_CRISIS_PRINT.nodeId}
+                    buttonText={SHOPIFY_CRISIS_PRINT.buttonText}
+                    tone="outline"
+                    layout="card"
+                  />
+                </div>
               </article>
 
               <div className="flex items-baseline justify-between gap-3 md:hidden">

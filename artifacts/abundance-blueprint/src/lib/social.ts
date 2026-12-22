@@ -122,6 +122,25 @@ export const FREE_COURSES_PATH = "/free";
 /** On-site short link for Weekly Money Pulse signup. The app stays at `/pulse`. */
 export const PULSE_SIGNUP_PATH = "/pulse-signup";
 
+/** Letter-site signup for Understanding Your Money Story. */
+export const MONEY_STORY_COURSE_URL =
+  "https://letter.longmoneyconcepts.com/moneystory";
+
+/** Letter-site signup for Find Your Okayinaire Number. */
+export const OKAYINAIRE_NUMBER_URL =
+  "https://letter.longmoneyconcepts.com/okayinaire";
+
+/** Letter-site signup for What Is Your Debt Really Costing You? */
+export const DEBT_COST_COURSE_URL =
+  "https://letter.longmoneyconcepts.com/debtcost";
+
+/**
+ * Direct download of the free two-page debt worksheet. No signup.
+ * File lives in `public/library/` once the client PDF is in the repo.
+ */
+export const DEBT_WORKSHEET_URL =
+  "/library/what-is-your-debt-really-costing-you.pdf";
+
 /** Public merch storefront. */
 export const MERCH_SHOP_URL = "https://longmoneyconcepts.printful.me/";
 

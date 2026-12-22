@@ -115,6 +115,17 @@ export const SHOPIFY_GUIDES = {
   },
 } as const;
 
+/**
+ * Printed Crisis Stabilization Guide, sold at printing cost.
+ * https://9uqgh1-a9.myshopify.com/products/when-money-feels-like-an-emergency
+ */
+export const SHOPIFY_CRISIS_PRINT = {
+  productId: "15624813740141",
+  variantId: "68826962460781",
+  nodeId: "shopify-crisis-print",
+  buttonText: "Add the printed guide to cart",
+} as const;
+
 const shopifyCheckoutChrome = {
   modalProduct: {
     contents: {
@@ -159,8 +170,10 @@ const shopifyCheckoutChrome = {
 export function shopifyProductButtonOptions(
   buttonText: string,
   tone: "solid" | "outline" = "solid",
+  layout: "dialog" | "card" = "dialog",
 ) {
   const isSolid = tone === "solid";
+  const isCard = layout === "card";
   return {
     product: {
       contents: {
@@ -177,15 +190,17 @@ export function shopifyProductButtonOptions(
       },
       styles: {
         product: {
-          "text-align": "left",
+          "text-align": "center",
           "margin-bottom": "0",
         },
         button: {
           "font-family": "inherit",
-          "font-size": "14px",
+          "font-size": isCard ? "15px" : "14px",
           "font-weight": "500",
-          "border-radius": "6px",
-          padding: "10px 16px",
+          "line-height": "1.25",
+          "white-space": "normal",
+          "border-radius": isCard ? "10px" : "6px",
+          padding: isCard ? "12px" : "10px 16px",
           width: "100%",
           "background-color": isSolid ? SHOPIFY_BRAND.primary : "transparent",
           color: isSolid

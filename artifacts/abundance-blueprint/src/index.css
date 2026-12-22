@@ -154,6 +154,10 @@
   min-height: 44px !important;
 }
 
+.shopify-buy-slot-card iframe {
+  min-height: 48px !important;
+}
+
 /* Library phone rows: one swipeable strip of cards. Desktop becomes a grid. */
 .library-card-row {
   display: flex;
