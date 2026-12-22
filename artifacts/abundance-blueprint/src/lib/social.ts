@@ -182,7 +182,7 @@ export const KIT_BOOK_LAUNCH_URL =
   "https://long-money-concepts-llc.kit.com/e30afd8248";
 
 /**
- * Weekly Pulse Kit signup forms (Business / Personal) — hosted form pages.
+ * Weekly Money Pulse Kit signup forms (Business / Personal) — hosted form pages.
  * Soft gate: Library/Live link here; after signup, Kit automation should email
  * the unlisted app at https://www.longmoneyconcepts.com/pulse
  */
@@ -191,12 +191,9 @@ export const KIT_WEEKLY_PULSE_PERSONAL_FORM_URL = `${KIT_SITE_URL}b240865c92`;
 /** Unlisted Weekly Money Pulse web app (not in nav; share after Kit signup). */
 export const WEEKLY_MONEY_PULSE_APP_PATH = "/pulse";
 
-/**
- * Workshop waitlist — confirm Kit/form URL + month with client.
- * Placeholder month until she confirms.
- */
-export const WORKSHOP_WAITLIST_URL: string | null = null;
-export const WORKSHOP_COMING_LABEL = "Coming [MONTH]";
+/** Letter-site waitlist for the Financial Foundations Workshop. */
+export const WORKSHOP_WAITLIST_URL =
+  "https://letter.longmoneyconcepts.com/foundations-waitlist";
 
 /** Okayinaire / Long Money Letter list — Kit form ID (public, not a secret). */
 export const KIT_OKAYINAIRE_FORM_ID = "10086596";

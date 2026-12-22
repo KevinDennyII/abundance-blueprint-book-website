@@ -43,7 +43,12 @@ const previousDefaultsByPath: Record<
     {
       title: "The Long Money Library — Guides & Resources | Abundance Blueprint",
       description:
-        "Free crisis resources, the Weekly Pulse, guides, workshops, and merch — tools that map back to the HEALS™ framework.",
+        "Free crisis resources, the Weekly Money Pulse, guides, workshops, and merch — tools that map back to the HEALS™ framework.",
+    },
+    {
+      title: "The Long Money Library — Guides & Resources | Long Money Concepts",
+      description:
+        "Free crisis resources, the Weekly Pulse, guides, workshops, and merch from Long Money Concepts — tools that map back to the HEALS™ framework.",
     },
   ],
   "/crisis": [

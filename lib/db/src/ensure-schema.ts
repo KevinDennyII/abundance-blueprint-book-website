@@ -142,6 +142,21 @@ export async function ensurePageMetaDefaults(): Promise<void> {
       })
       .onConflictDoNothing({ target: pageMetaTable.path });
   }
+
+  const stored = await db.select().from(pageMetaTable);
+  for (const row of stored) {
+    const title = row.title
+      .replaceAll("The Weekly Pulse", "Weekly Money Pulse")
+      .replaceAll("the Weekly Pulse", "the Weekly Money Pulse");
+    const description = row.description
+      .replaceAll("The Weekly Pulse", "Weekly Money Pulse")
+      .replaceAll("the Weekly Pulse", "the Weekly Money Pulse");
+    if (title === row.title && description === row.description) continue;
+    await db
+      .update(pageMetaTable)
+      .set({ title, description, updatedAt: new Date() })
+      .where(eq(pageMetaTable.path, row.path));
+  }
 }
 
 /**

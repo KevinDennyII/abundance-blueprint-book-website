@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -433,15 +432,9 @@ export default function Library() {
                     grounded in the same five foundations, on your own schedule.
                   </p>
                   <p className="text-sm font-medium text-primary">$97</p>
-                  {WORKSHOP_WAITLIST_URL ? (
-                    <CardAction href={WORKSHOP_WAITLIST_URL} external>
-                      Join the waitlist
-                    </CardAction>
-                  ) : (
-                    <Button variant="outline" disabled className="mt-auto min-h-12 rounded-[10px]">
-                      Join the waitlist
-                    </Button>
-                  )}
+                  <CardAction href={WORKSHOP_WAITLIST_URL} external>
+                    Join the waitlist
+                  </CardAction>
                 </article>
               </section>
 

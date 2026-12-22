@@ -535,7 +535,7 @@ export default function Live() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 font-sans text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Get the Weekly Pulse
+                Get the Weekly Money Pulse
               </a>
               <Link
                 href="/library"

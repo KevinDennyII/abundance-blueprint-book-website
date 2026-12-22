@@ -37,7 +37,7 @@ const mapIncludes = [
 const liveSupport = [
   "30-minute Kickoff Call",
   "45-minute Findings Session, with homework",
-  "60-minute Guided Weekly Pulse, where we do your first Pulse together",
+  "60-minute Guided Weekly Money Pulse, where we do your first Pulse together",
   "A check-in text during your solo Pulse week",
   "30-minute Progress Session to adjust and wrap up",
 ] as const;
@@ -65,7 +65,7 @@ const steps = [
   },
   {
     n: "05",
-    title: "Guided Weekly Pulse",
+    title: "Guided Weekly Money Pulse",
     body: "About two weeks later, we do your first Weekly Money Pulse together, with your real numbers.",
   },
   {
