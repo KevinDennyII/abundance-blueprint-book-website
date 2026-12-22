@@ -1,4 +1,4 @@
-import { LETTER_PAGE_PATH } from "@/lib/social";
+import { LETTER_PAGE_PATH, SEED_SOWERS_PATH } from "@/lib/social";
 
 export type NavLink = {
   href: string;
@@ -42,6 +42,11 @@ export const mainNavItems: readonly NavItem[] = [
         label: "Long Money Live",
         description: "Workshops & gatherings.",
       },
+      {
+        href: SEED_SOWERS_PATH,
+        label: "Seed Sowers",
+        description: "Pass it forward, in your own way.",
+      },
     ],
   },
   {
@@ -76,6 +81,7 @@ export const footerNavLinks: readonly NavLink[] = [
   { href: "/book", label: "The Book" },
   { href: "/circle", label: "The Long Money Circle" },
   { href: "/live", label: "Long Money Live" },
+  { href: SEED_SOWERS_PATH, label: "Seed Sowers" },
   { href: "/library", label: "The Long Money Library" },
   { href: LETTER_PAGE_PATH, label: "The Long Money Letter" },
   { href: "/work-with-me", label: "Work With Me" },

@@ -195,6 +195,11 @@ export const WEEKLY_MONEY_PULSE_APP_PATH = "/pulse";
 export const WORKSHOP_WAITLIST_URL =
   "https://letter.longmoneyconcepts.com/foundations-waitlist";
 
+/** Kit tip jar for Seed Sowers gifts. */
+export const SOW_A_SEED_URL = "https://longmoneyletter.com/products/sow-a-seed";
+
+export const SEED_SOWERS_PATH = "/seedsowers";
+
 /** Okayinaire / Long Money Letter list — Kit form ID (public, not a secret). */
 export const KIT_OKAYINAIRE_FORM_ID = "10086596";
 

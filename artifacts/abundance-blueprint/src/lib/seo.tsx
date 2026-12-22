@@ -43,6 +43,11 @@ export const STATIC_PAGE_META: Record<string, PublicPageSeo> = {
     description:
       "Free in-person workshops, trainings, and book signings from Long Money Concepts — honest conversations about the money lessons we inherited.",
   },
+  "/seedsowers": {
+    title: "Seed Sowers | Long Money Concepts",
+    description:
+      "An invitation for readers, Circle members, friends, and former clients who want to pass forward what they learned, overcame, and received.",
+  },
   "/crisis": {
     title: "Crisis Resources — Free Downloads | Long Money Concepts",
     description:

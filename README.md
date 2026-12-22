@@ -169,7 +169,7 @@ Public Kit form / product URLs used by the SPA live in [`artifacts/abundance-blu
 
 ### Public routes (nav)
 
-`/`, `/about`, `/book`, `/library`, `/circle`, `/live`, `/work-with-me` — plus About-linked services under Work With Me.
+`/`, `/about`, `/book`, `/library`, `/circle`, `/live`, `/seedsowers`, `/work-with-me` — plus About-linked services under Work With Me.
 
 ### Public routes (linked, not primary nav)
 
