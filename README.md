@@ -173,7 +173,7 @@ Public Kit form / product URLs used by the SPA live in [`artifacts/abundance-blu
 
 ### Public routes (linked, not primary nav)
 
-`/contact`, `/crisis`, `/financial-wellness-reset`, `/readiness-assessment`, `/privacy`, `/terms`
+`/contact`, `/crisis`, `/host`, `/financial-wellness-reset`, `/readiness-assessment`, `/privacy`, `/terms`
 
 ### Unlisted (share URL only)
 

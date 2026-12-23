@@ -65,6 +65,16 @@ export const COACH_ACCOUNTABLE_CLIENT_LOGIN_WIDGET_SCRIPT_SRC =
   "https://www.coachaccountable.com/loginWidget/bIEtzjyiZd2M4Bt5Gkxg";
 
 /**
+ * CoachAccountable workshop-hosting collection (Live "Host a workshop").
+ * Client snippet:
+ * `<script src="https://www.coachaccountable.com/offering/ShSSUxqzOpAFDVU2yteXOEH1dQ9sV7F"></script>`
+ */
+export const COACH_ACCOUNTABLE_HOST_WORKSHOP_SCRIPT_SRC =
+  "https://www.coachaccountable.com/offering/ShSSUxqzOpAFDVU2yteXOEH1dQ9sV7F";
+
+export const HOST_WORKSHOP_PATH = "/host";
+
+/**
  * Guide Walkthrough offering — `/walkthrough` redirect target.
  * Override with VITE_GUIDE_WALKTHROUGH_URL if the offering link changes.
  */
@@ -217,8 +227,6 @@ export const KIT_LIVE_TAG = "long-money-live";
 
 /** Hosting inquiry for Long Money Live. */
 export const LIVE_HOSTING_EMAIL = "latoya@longmoneyconcepts.com";
-export const LIVE_HOSTING_MAILTO =
-  "mailto:latoya@longmoneyconcepts.com?subject=Hosting%20Long%20Money%20Live";
 
 /** Official Urban Dictionary entry for okayinaire. */
 export const OKAYINAIRE_URBAN_DICTIONARY_URL =

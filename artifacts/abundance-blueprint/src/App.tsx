@@ -15,6 +15,7 @@ import About from "@/pages/About";
 import Book from "@/pages/Book";
 import Library from "@/pages/Library";
 import Live from "@/pages/Live";
+import HostWorkshop from "@/pages/HostWorkshop";
 import SeedSowers from "@/pages/SeedSowers";
 import Crisis from "@/pages/Crisis";
 import WorkWithMe from "@/pages/WorkWithMe";
@@ -78,6 +79,7 @@ function Router() {
       <Route path="/book" component={Book} />
       <Route path="/library" component={Library} />
       <Route path="/live" component={Live} />
+      <Route path="/host" component={HostWorkshop} />
       <Route path="/seedsowers" component={SeedSowers} />
       <Route path="/crisis" component={Crisis} />
       <Route path="/shop">

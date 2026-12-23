@@ -43,6 +43,11 @@ export const STATIC_PAGE_META: Record<string, PublicPageSeo> = {
     description:
       "Free in-person workshops, trainings, and book signings from Long Money Concepts — honest conversations about the money lessons we inherited.",
   },
+  "/host": {
+    title: "Host a Workshop | Long Money Concepts",
+    description:
+      "Request a Long Money Live workshop for your library, church, community group, or workplace.",
+  },
   "/seedsowers": {
     title: "Seed Sowers | Long Money Concepts",
     description:

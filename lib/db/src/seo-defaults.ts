@@ -41,6 +41,12 @@ export const staticPageMetaDefaults: PageMetaDefault[] = [
       "Free in-person workshops, trainings, and book signings from Long Money Concepts — honest conversations about the money lessons we inherited.",
   },
   {
+    path: "/host",
+    title: "Host a Workshop | Long Money Concepts",
+    description:
+      "Request a Long Money Live workshop for your library, church, community group, or workplace.",
+  },
+  {
     path: "/seedsowers",
     title: "Seed Sowers | Long Money Concepts",
     description:

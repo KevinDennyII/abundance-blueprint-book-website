@@ -12,6 +12,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/book": "The Book",
   "/library": "Library",
   "/live": "Long Money Live",
+  "/host": "Host a Workshop",
   "/seedsowers": "Seed Sowers",
   "/crisis": "Crisis Resources",
   "/work-with-me": "Work With Me",

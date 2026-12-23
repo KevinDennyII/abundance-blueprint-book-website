@@ -18,10 +18,10 @@ import {
   type LiveEvent,
 } from "@/lib/live-events";
 import {
+  HOST_WORKSHOP_PATH,
   KIT_LIVE_TAG,
   KIT_WEEKLY_PULSE_PERSONAL_FORM_URL,
   LIVE_HOSTING_EMAIL,
-  LIVE_HOSTING_MAILTO,
 } from "@/lib/social";
 
 const pillars = [
@@ -465,18 +465,24 @@ export default function Live() {
                 variants={fadeInUp}
                 className="font-sans text-lg leading-relaxed text-primary-foreground/85 m-0"
               >
+                Workplace workshops are paid.
+              </motion.p>
+              <motion.p
+                variants={fadeInUp}
+                className="font-sans text-lg leading-relaxed text-primary-foreground/85 m-0"
+              >
                 Reach out and we&apos;ll talk about what fits your group.
               </motion.p>
               <motion.div
                 variants={fadeInUp}
                 className="flex flex-col gap-2 mt-2"
               >
-                <a
-                  href={LIVE_HOSTING_MAILTO}
+                <Link
+                  href={HOST_WORKSHOP_PATH}
                   className="inline-flex min-h-12 w-fit items-center rounded-full bg-accent px-7 font-sans text-base font-bold text-accent-foreground transition-colors hover:bg-accent/90"
                 >
-                  Ask about hosting
-                </a>
+                  Host a workshop
+                </Link>
                 <p className="font-sans text-base text-accent m-0">
                   {LIVE_HOSTING_EMAIL}
                 </p>
