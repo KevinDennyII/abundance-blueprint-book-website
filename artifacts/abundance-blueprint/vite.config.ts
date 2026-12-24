@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { hostRedirectsPlugin } from "./host-redirects";
+import { htmlSeoPlugin } from "./html-seo-plugin";
 
 const rawPort = process.env.PORT;
 
@@ -59,6 +60,7 @@ export default defineConfig({
   base: basePath,
   plugins: [
     hostRedirectsPlugin(),
+    htmlSeoPlugin(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
