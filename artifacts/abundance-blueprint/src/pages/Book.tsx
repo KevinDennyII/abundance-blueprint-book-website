@@ -2,11 +2,31 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { PageMeta } from "@/lib/seo";
-import { KIT_BOOK_LAUNCH_URL } from "@/lib/social";
+import {
+  BOOK_SHOPIFY_COLLECTION_URL,
+  BOOKSHOP_URL,
+  KIT_BOOK_LAUNCH_URL,
+  LIBRARY_REQUEST_LINKS,
+} from "@/lib/social";
 import { motion } from "framer-motion";
 import { Library, Store } from "lucide-react";
 import frontCover from "@assets/AB_Front_Cover_1779852599997.png";
 import backCover from "@assets/AB_Back_Cover_1779852599997.png";
+
+const BOOK_LAUNCH_DATE = "January 26, 2027";
+/** Midnight Eastern on launch day — buy links stay inactive until then. */
+const BOOK_LAUNCH_AT_MS = Date.parse("2027-01-26T00:00:00-05:00");
+
+function bookBuyLinksAreLive(now = Date.now()) {
+  return now >= BOOK_LAUNCH_AT_MS;
+}
+
+const BOOK_FORMATS = [
+  { name: "Ebook", price: "$9.99", buy: true },
+  { name: "Paperback", price: "$19.99", buy: true },
+  { name: "Hardback", price: "$29.99", buy: true },
+  { name: "Audiobook", price: "$24.99", buy: false },
+] as const;
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -58,9 +78,11 @@ function AmazonMark({ className }: { className?: string }) {
 }
 
 const availabilityTileClass =
-  "flex flex-col items-center justify-center gap-2.5 min-h-[5.75rem] px-4 py-4 rounded-xl border cursor-not-allowed select-none";
+  "flex flex-col items-center justify-center gap-2.5 min-h-[5.75rem] px-4 py-4 rounded-xl border";
 
 export default function Book() {
+  const buyLinksLive = bookBuyLinksAreLive();
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <PageMeta path="/book" />
@@ -106,61 +128,108 @@ export default function Book() {
                 </motion.div>
 
                 <motion.div variants={fadeInUp} className="bg-card p-6 rounded-xl border border-card-border mb-10">
-                  <h3 className="font-sans font-medium text-sm tracking-widest uppercase mb-4 text-primary">Available Formats</h3>
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="flex justify-between items-center border-b border-border pb-2">
-                      <span className="text-muted">Paperback</span>
-                      <span className="font-medium text-primary">$21.99</span>
-                    </div>
-                    <div className="flex justify-between items-center border-b border-border pb-2">
-                      <span className="text-muted">Hardcover</span>
-                      <span className="font-medium text-primary">$29.99</span>
-                    </div>
-                    <div className="flex justify-between items-center border-b border-border pb-2">
-                      <span className="text-muted">Ebook</span>
-                      <span className="font-medium text-primary">$9.99</span>
-                    </div>
-                    <div className="flex justify-between items-center border-b border-border pb-2">
-                      <span className="text-muted">Audiobook</span>
-                      <span className="font-medium text-primary">$24.99</span>
-                    </div>
-                  </div>
-                  <Button
-                    asChild
-                    className="w-full bg-primary text-primary-foreground text-lg py-6"
-                    data-testid="link-preorder"
-                  >
+                  <h3 className="font-sans font-medium text-sm tracking-widest uppercase mb-1 text-primary">Available Formats</h3>
+                  <p className="text-sm text-muted mb-4">
+                    Launch day is {BOOK_LAUNCH_DATE}. Buy links stay inactive
+                    until then and will be activated on Launch Day.
+                  </p>
+                  <ul className="space-y-3 mb-6">
+                    {BOOK_FORMATS.map((format) => (
+                      <li
+                        key={format.name}
+                        className="flex items-center justify-between gap-3 border-b border-border pb-2"
+                      >
+                        <span className="text-muted">{format.name}</span>
+                        <span className="flex items-center gap-3">
+                          <span className="font-medium text-primary">{format.price}</span>
+                          {format.buy ? (
+                            buyLinksLive ? (
+                              <a
+                                href={BOOK_SHOPIFY_COLLECTION_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-sans text-sm font-medium text-primary underline-offset-4 hover:underline"
+                                data-testid={`link-buy-${format.name.toLowerCase()}`}
+                              >
+                                Buy
+                              </a>
+                            ) : (
+                              <span
+                                className="font-sans text-sm font-medium text-muted/70 cursor-not-allowed"
+                                aria-disabled="true"
+                                title={`Buy links activate on Launch Day, ${BOOK_LAUNCH_DATE}`}
+                                data-testid={`link-buy-${format.name.toLowerCase()}-inactive`}
+                              >
+                                Buy
+                              </span>
+                            )
+                          ) : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {buyLinksLive ? (
+                    <Button
+                      asChild
+                      className="w-full bg-primary text-primary-foreground text-lg py-6"
+                      data-testid="link-buy-book"
+                    >
+                      <a
+                        href={BOOK_SHOPIFY_COLLECTION_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Buy Abundance Blueprint
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      disabled
+                      className="w-full bg-primary text-primary-foreground text-lg py-6"
+                      data-testid="button-buy-book-inactive"
+                    >
+                      Buy links activate on Launch Day
+                    </Button>
+                  )}
+                  <p className="mt-3 text-center text-sm text-muted">
+                    {buyLinksLive
+                      ? null
+                      : `Purchasing opens ${BOOK_LAUNCH_DATE}. `}
                     <a
                       href={KIT_BOOK_LAUNCH_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="underline-offset-4 hover:underline"
+                      data-testid="link-preorder"
                     >
                       Join the Book Launch List
                     </a>
-                  </Button>
+                  </p>
                 </motion.div>
 
                 <motion.div
                   variants={fadeInUp}
                   className="mb-10"
-                  data-testid="book-coming-soon"
+                  data-testid="book-where-to-buy"
                 >
                   <p className="font-sans font-medium text-sm tracking-widest uppercase text-secondary mb-3">
-                    Coming Soon
+                    Where to get it
                   </p>
                   <p className="text-muted text-lg leading-relaxed mb-6">
-                    Abundance Blueprint is headed to Amazon, your local library,
-                    and bookstores everywhere — get ready to grab a copy wherever
-                    you love to read.
+                    Buy links for the ebook, paperback, and hardback stay
+                    inactive until Launch Day, {BOOK_LAUNCH_DATE}. They will be
+                    activated that day. Ask your library to order a copy, or get
+                    it from Bookshop.org. Amazon is coming soon.
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                     <li>
                       <div
                         role="button"
                         aria-disabled="true"
                         tabIndex={-1}
                         title="Available on Amazon — coming soon"
-                        className={`${availabilityTileClass} border-[#131921] bg-[#131921] text-white opacity-90`}
+                        className={`${availabilityTileClass} cursor-not-allowed select-none border-[#131921] bg-[#131921] text-white opacity-90`}
                       >
                         <AmazonMark className="h-8 w-[7.5rem]" />
                         <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-white/55">
@@ -169,12 +238,10 @@ export default function Book() {
                       </div>
                     </li>
                     <li>
-                      <div
-                        role="button"
-                        aria-disabled="true"
-                        tabIndex={-1}
-                        title="Request at your local library — coming soon"
-                        className={`${availabilityTileClass} border-border/80 bg-background/70 text-primary opacity-90`}
+                      <a
+                        href="#library-requests"
+                        className={`${availabilityTileClass} cursor-pointer border-border/80 bg-background/70 text-primary hover:border-primary/40`}
+                        data-testid="link-library-requests"
                       >
                         <Library
                           className="h-8 w-8 text-secondary"
@@ -187,15 +254,15 @@ export default function Book() {
                         <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-muted">
                           Request it
                         </span>
-                      </div>
+                      </a>
                     </li>
                     <li>
-                      <div
-                        role="button"
-                        aria-disabled="true"
-                        tabIndex={-1}
-                        title="Available at bookstores — coming soon"
-                        className={`${availabilityTileClass} border-border/80 bg-background/70 text-primary opacity-90`}
+                      <a
+                        href={BOOKSHOP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${availabilityTileClass} cursor-pointer border-border/80 bg-background/70 text-primary hover:border-primary/40`}
+                        data-testid="link-bookshop"
                       >
                         <Store
                           className="h-8 w-8 text-secondary"
@@ -203,18 +270,40 @@ export default function Book() {
                           aria-hidden
                         />
                         <span className="font-serif text-lg leading-tight text-center">
-                          Bookstores
+                          Bookshop.org
                         </span>
                         <span className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-muted">
-                          Coming soon
+                          Order a copy
                         </span>
-                      </div>
+                      </a>
                     </li>
                   </ul>
-                  <p className="text-sm text-muted/80 leading-relaxed">
-                    Ask your library to order it, or look for it wherever books
-                    are sold.
-                  </p>
+                  <div id="library-requests" className="scroll-mt-28">
+                    <p className="font-sans text-sm font-medium text-primary mb-3">
+                      Starting {BOOK_LAUNCH_DATE}, request Abundance Blueprint
+                      at these libraries
+                    </p>
+                    <ul className="space-y-2">
+                      {LIBRARY_REQUEST_LINKS.map((library) => (
+                        <li key={library.href}>
+                          <a
+                            href={library.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-lg border border-border/80 bg-background/70 px-4 py-3 hover:border-primary/40"
+                            data-testid={`link-library-${library.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                          >
+                            <span className="block font-medium text-primary">
+                              {library.name}
+                            </span>
+                            <span className="block text-sm text-muted">
+                              {library.detail}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </motion.div>
               </motion.div>
             </div>

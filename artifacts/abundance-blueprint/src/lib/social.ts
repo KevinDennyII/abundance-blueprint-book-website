@@ -191,6 +191,32 @@ export const KIT_SITE_URL = "https://long-money-concepts-llc.kit.com/";
 export const KIT_BOOK_LAUNCH_URL =
   "https://long-money-concepts-llc.kit.com/e30afd8248";
 
+/** Shopify collection for Abundance Blueprint ebook, paperback, and hardback. */
+export const BOOK_SHOPIFY_COLLECTION_URL =
+  "https://9uqgh1-a9.myshopify.com/collections/abundance-blueprint";
+
+/** Long Money Concepts shop on Bookshop.org. */
+export const BOOKSHOP_URL = "https://bookshop.org/shop/longmoneyconcepts";
+
+/** Library purchase-request pages the client asked readers to use. */
+export const LIBRARY_REQUEST_LINKS = [
+  {
+    name: "Enoch Pratt Free Library",
+    detail: "Baltimore City · Suggest a Title",
+    href: "https://www.prattlibrary.org/contact-us",
+  },
+  {
+    name: "Baltimore County Public Library",
+    detail: "Suggest a Purchase",
+    href: "https://www.bcpl.info/books-and-more/suggest-purchase",
+  },
+  {
+    name: "King William County Library System",
+    detail: "How Do I? · Suggest a Purchase",
+    href: "https://kwcls.org/how-do-i/",
+  },
+] as const;
+
 /**
  * Weekly Money Pulse Kit signup forms (Business / Personal) — hosted form pages.
  * Soft gate: Library/Live link here; after signup, Kit automation should email
