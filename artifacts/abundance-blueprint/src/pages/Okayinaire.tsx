@@ -8,23 +8,24 @@ import { submitKitForm } from "@/lib/kit-form";
 import "./Okayinaire.css";
 
 const QUIZ_QUESTIONS = [
-  "1. Is your net worth $1 million or more, counting investments, real estate, and retirement accounts?",
-  "2. Could your investments or passive income cover your basic living expenses?",
-  "3. Do you work mainly to fund your lifestyle, not to keep the lights on?",
-  "4. Would a few years of unplanned luxury spending still put a real dent in your plans?",
-  "5. When someone calls you \"rich,\" does it feel like the wrong word?",
+  "1. Could your investments or passive income cover your basic living expenses?",
+  "2. Do you work mainly to fund your lifestyle, not to keep the lights on?",
+  "3. Would a few years of unplanned luxury spending still put a real dent in your plans?",
+  "4. When someone calls you \"rich,\" does it feel like the wrong word?",
 ] as const;
+
+const INVESTMENTS_COVER_BASICS_INDEX = 0;
 
 type QuizResult = { title: string; text: string };
 
 function scoreQuiz(answers: Record<number, number>): QuizResult {
-  const score = Object.values(answers).reduce((sum, v) => sum + v, 0);
-  if (answers[0] === 1 && score >= 4) {
+  if (answers[INVESTMENTS_COVER_BASICS_INDEX] === 1) {
     return {
       title: "You're an okayinaire.",
       text: "You've built real freedom: the basics are covered and your time is yours. Now the goal is protecting and growing it.",
     };
   }
+  const score = Object.values(answers).reduce((sum, v) => sum + v, 0);
   if (score >= 2) {
     return {
       title: "You're on your way.",
@@ -137,7 +138,7 @@ export default function Okayinaire() {
   const handleShare = async () => {
     const data = {
       title: "Okayinaire",
-      text: "okayinaire (n.): a millionaire on paper who is comfortable, not rich.",
+      text: "okayinaire (n.): someone whose investments cover their basic bills, so they work by choice, not for survival.",
       url: window.location.href,
     };
 
@@ -173,15 +174,14 @@ export default function Okayinaire() {
                 oh-kay-in-AIR <em>noun</em>
               </div>
               <p className="okay-def">
-                A person whose net worth reaches $1 million or more on paper,
-                but who is financially comfortable rather than rich. Their
-                investments cover basic living expenses, and they work by choice
-                to fund lifestyle extras.
+                A person whose investments cover their basic bills, so they work
+                by choice, not for survival. Financially comfortable, not
+                necessarily rich.
               </p>
               <p className="okay-example">
-                &ldquo;People hear &lsquo;millionaire&rsquo; and think yachts.
-                We&rsquo;re okayinaires — the bills are handled, and we bought
-                back our time.&rdquo;
+                &ldquo;Her rentals cover the mortgage, the lights and the car
+                note. She still works, but she&rsquo;s an okayinaire now, so
+                it&rsquo;s by choice.&rdquo;
               </p>
               <p className="okay-ud">
                 Also listed in{" "}
@@ -214,7 +214,9 @@ export default function Okayinaire() {
               <p>
                 That&rsquo;s real freedom. It just isn&rsquo;t &ldquo;rich.&rdquo;
                 Damien and I needed a word for it, so we made one up:{" "}
-                <strong>okayinaire</strong>.
+                <strong>okayinaire</strong>. And you don&rsquo;t have to be a
+                millionaire to be one. You just need your investments to cover
+                your basic bills.
               </p>
               <p>
                 Why we needed that word is a longer story. It&rsquo;s in the
@@ -273,7 +275,7 @@ export default function Okayinaire() {
                 <div className="okay-card is-feature">
                   <h3>Okayinaire (today)</h3>
                   <ul>
-                    <li>Comfortable, not rich</li>
+                    <li>Comfortable, not necessarily rich</li>
                     <li>Investments cover the basics</li>
                     <li>Works by choice, for lifestyle extras</li>
                     <li>Has bought back a lot of time</li>
@@ -286,7 +288,7 @@ export default function Okayinaire() {
           <section className="okay-section">
             <div className="okay-wrap">
               <h2>Are you an okayinaire?</h2>
-              <p>Answer five quick questions.</p>
+              <p>Answer four quick questions.</p>
 
               <div className="okay-quiz">
                 {QUIZ_QUESTIONS.map((question, i) => (

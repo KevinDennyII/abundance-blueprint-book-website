@@ -104,7 +104,7 @@ export const staticPageMetaDefaults: PageMetaDefault[] = [
     path: "/okayinaire",
     title: "okayinaire — a new word from Long Money Concepts",
     description:
-      "okayinaire (n.): a millionaire on paper who is comfortable, not rich. Investments cover the basics; you work by choice for lifestyle extras.",
+      "okayinaire (n.): someone whose investments cover their basic bills, so they work by choice, not for survival. Financially comfortable, not necessarily rich.",
   },
   {
     path: "/letter",

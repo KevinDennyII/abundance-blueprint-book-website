@@ -144,13 +144,26 @@ export async function ensurePageMetaDefaults(): Promise<void> {
   }
 
   const stored = await db.select().from(pageMetaTable);
+  const okayinaireDefault = staticPageMetaDefaults.find(
+    (entry) => entry.path === "/okayinaire",
+  );
+  const previousOkayinaireDescription =
+    "okayinaire (n.): a millionaire on paper who is comfortable, not rich. Investments cover the basics; you work by choice for lifestyle extras.";
+
   for (const row of stored) {
     const title = row.title
       .replaceAll("The Weekly Pulse", "Weekly Money Pulse")
       .replaceAll("the Weekly Pulse", "the Weekly Money Pulse");
-    const description = row.description
+    let description = row.description
       .replaceAll("The Weekly Pulse", "Weekly Money Pulse")
       .replaceAll("the Weekly Pulse", "the Weekly Money Pulse");
+    if (
+      row.path === "/okayinaire" &&
+      description === previousOkayinaireDescription &&
+      okayinaireDefault
+    ) {
+      description = okayinaireDefault.description;
+    }
     if (title === row.title && description === row.description) continue;
     await db
       .update(pageMetaTable)
