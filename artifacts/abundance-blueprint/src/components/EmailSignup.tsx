@@ -33,9 +33,9 @@ const defaults: Record<
   chapter1: {
     title: "Get Chapter 1 Free",
     description:
-      "Join the list — be first to know when the book launches, get early access, and receive Chapter 1 as a gift.",
+      "Get Chapter 1 free, plus The Long Money Letter, my weekly email about the life beneath the numbers. Unsubscribe anytime.",
     buttonText: "Send Me Chapter 1",
-    reassurance: "No spam. Just signal.",
+    reassurance: "",
     successTitle: "Thank you.",
     successMessage: "Chapter 1 is on its way to your inbox.",
   },
@@ -80,6 +80,7 @@ export function EmailSignup({
   compact = false,
 }: EmailSignupProps) {
   const copy = defaults[form];
+  const reassuranceText = reassurance ?? copy.reassurance;
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -190,9 +191,11 @@ export function EmailSignup({
                   {error}
                 </p>
               ) : null}
-              <p className="text-xs text-center opacity-60 mt-1">
-                {reassurance ?? copy.reassurance}
-              </p>
+              {reassuranceText ? (
+                <p className="text-xs text-center opacity-60 mt-1">
+                  {reassuranceText}
+                </p>
+              ) : null}
             </>
           ) : null}
         </form>
@@ -204,9 +207,9 @@ export function EmailSignup({
               {error}
             </p>
           ) : null}
-          <p className="text-xs opacity-60">
-            {reassurance ?? copy.reassurance}
-          </p>
+          {reassuranceText ? (
+            <p className="text-xs opacity-60">{reassuranceText}</p>
+          ) : null}
         </div>
       ) : null}
     </div>
